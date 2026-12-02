@@ -152,7 +152,7 @@ namespace Server.Engines.Doom
                         if ( lockDoors )
                         {
                             m_Door.Link.KeyValue = Key.RandomValue();
-                            m_Door.Open = false;
+                            m_Door.Link.Open = false;
                         }
                     }
                 }
