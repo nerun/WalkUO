@@ -974,7 +974,7 @@ namespace Server.Mobiles
                 case 6:
                 {
                     m_MobilesSeekHome = reader.ReadBool();
-                    m_UsesSpawnerHome = reader.ReadBool();
+                    m_IgnoreHousing = reader.ReadBool();
                     goto case 5;
                 }
                 case 5:
