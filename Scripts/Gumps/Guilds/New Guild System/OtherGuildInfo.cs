@@ -218,7 +218,7 @@ namespace Server.Guilds
         {
             PlayerMobile pm = sender.Mobile as PlayerMobile;
 
-            if( !IsMember( pm, guild ) )
+            if( !IsMember( pm, guild ) || m_Other.Disbanded )
                 return;
 
             RankDefinition playerRank = pm.GuildRank;
@@ -600,7 +600,7 @@ namespace Server.Guilds
             AllianceInfo alliance = guild.Alliance;
             AllianceInfo otherAlliance = m_Other.Alliance;
 
-            if( !IsMember( from, guild ) || alliance != null )
+            if( !IsMember( from, guild ) || m_Other.Disbanded || alliance != null )
                 return;
 
             
