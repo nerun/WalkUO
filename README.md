@@ -6,6 +6,36 @@
 
 WalkUO is a fork of RunUO, an Ultima Online server emulator, focused on long-term support (LTS) and gradual evolution.
 
+## Configuration
+
+### 1. Update DataPath
+
+Open `Scripts/Misc/DataPath.cs` and find:
+
+```csharp
+private static string CustomPath = null;
+```
+
+Change to:
+
+```csharp
+private static string CustomPath = @"/full/path/to/yours/UO/Client/folder";
+```
+
+### 2. If Linux, also update WalkUO.exe.config
+
+Open `WalkUO.exe.config` and find:
+
+```xml
+<!--<dllmap dll="libz" target="/lib/x86_64-linux-gnu/libz.so.1" />-->
+```
+
+Uncomment removing `<!--` and `-->`:
+
+```xml
+<dllmap dll="libz" target="/lib/x86_64-linux-gnu/libz.so.1" />
+```
+
 ## Build
 
 Inside the WalkUO folder, run the following command:
