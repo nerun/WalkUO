@@ -1030,7 +1030,16 @@ namespace Server.Engines.CannedEvil
             if( m_Champion != null && !m_Champion.Player )
                 m_Champion.Delete();
 
-            Stop();
+            // Stop() does nothing once the spawn is deleted
+            if( m_Timer != null )
+                m_Timer.Stop();
+
+            m_Timer = null;
+
+            if( m_RestartTimer != null )
+                m_RestartTimer.Stop();
+
+            m_RestartTimer = null;
 
             UpdateRegion();
         }
