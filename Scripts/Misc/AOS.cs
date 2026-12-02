@@ -211,6 +211,10 @@ namespace Server
             }
 
             m.Damage( totalDamage, from );
+
+            if ( m.Alive && !m.Deleted )
+                Spells.Mysticism.SpellPlagueSpell.CheckPlague( m );
+
             return totalDamage;
         }
 
