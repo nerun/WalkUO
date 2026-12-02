@@ -14,10 +14,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Install Mono
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y mono-devel
+      - name: Install Mono (cached)
+        uses: awalsh128/cache-apt-pkgs-action@v2
+        with:
+          packages: >-
+            mono-mcs
+          # Bump this value to invalidate the cache manually
+          version: 1.0
 
       - name: Check C# 5 syntax
         run: |
