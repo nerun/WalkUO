@@ -306,7 +306,7 @@ namespace Server.Engines.CannedEvil
         {
             get
             {
-                return ( m_SPawnSzMod * ( 250 / 12 ) ) - ( Level * m_SPawnSzMod );
+                return ( SpawnSzMod * ( 250 / 12 ) ) - ( Level * SpawnSzMod );
             }
         }
 
@@ -688,7 +688,7 @@ namespace Server.Engines.CannedEvil
             if( !m_Active || Deleted || m_Champion != null )
                 return;
 
-            while( m_Creatures.Count < ( ( m_SPawnSzMod * ( 200 / 12 ) ) ) - ( GetSubLevel() * ( m_SPawnSzMod * ( 40 / 12 ) ) ) )
+            while( m_Creatures.Count < ( ( SpawnSzMod * ( 200 / 12 ) ) ) - ( GetSubLevel() * ( SpawnSzMod * ( 40 / 12 ) ) ) )
             {
                 Mobile m = Spawn();
 
