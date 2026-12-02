@@ -62,9 +62,9 @@ namespace Server.Spells.Spellweaving
 
                     SpellHelper.Summon( bc, Caster, Sound, duration, false, false );
                 }
-
-                FinishSequence();
             }
+
+            FinishSequence();
         }
     }
 }
