@@ -1623,7 +1623,7 @@ namespace Server.Engines.ConPVP
                 {
                     m_GroupType = (GroupingType)reader.ReadEncodedInt();
                     m_TieType = (TieType)reader.ReadEncodedInt();
-                    m_SignupPeriod = reader.ReadTimeSpan();
+                    m_SuddenDeath = reader.ReadTimeSpan();
 
                     goto case 0;
                 }
