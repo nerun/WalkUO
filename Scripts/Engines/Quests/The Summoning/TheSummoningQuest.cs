@@ -148,7 +148,7 @@ namespace Server.Engines.Quests.Doom
 
             QuestObjective obj = FindObjective( typeof( CollectBonesObjective ) );
 
-            if ( obj != null && obj.CurProgress > 0 )
+            if ( obj != null && obj.CurProgress > 0 && FindObjective( typeof( VanquishDaemonObjective ) ) == null )
             {
                 From.BankBox.DropItem( new DaemonBone( obj.CurProgress ) );
 
