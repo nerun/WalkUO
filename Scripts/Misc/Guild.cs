@@ -871,7 +871,7 @@ namespace Server.Guilds
 
         public void CheckExpiredWars()
         {
-            for( int i = 0; i < AcceptedWars.Count; i++ )
+            for( int i = AcceptedWars.Count - 1; i >= 0; i-- )
             {
                 WarDeclaration w = AcceptedWars[i];
                 Guild g = w.Opponent;
@@ -920,7 +920,7 @@ namespace Server.Guilds
                 }
             }
 
-            for( int i = 0; i < PendingWars.Count; i++ )
+            for( int i = PendingWars.Count - 1; i >= 0; i-- )
             {
                 WarDeclaration w = PendingWars[i];
                 Guild g = w.Opponent;
