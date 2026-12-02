@@ -162,6 +162,8 @@ namespace Server.Engines.Quests.Doom
 
                 if ( m_Daemon != null )
                 {
+                    hasRights = false;
+
                     List<DamageStore> lootingRights = BaseCreature.GetLootingRights( m_Daemon.DamageEntries, m_Daemon.HitsMax );
 
                     for ( int i = 0; i < lootingRights.Count; ++i )
