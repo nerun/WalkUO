@@ -883,7 +883,7 @@ namespace Server
             else if ( index == 0 )
                 rnd -= m_BlankTypes.Length;
 
-            if ( Core.AOS && rnd < m_NecroTypes.Length )
+            if ( Core.AOS && rnd < m_NecroTypes[index].Length )
                 return Loot.Construct( m_NecroTypes[index] );
             else if ( Core.AOS )
                 rnd -= m_NecroTypes[index].Length;
