@@ -45,10 +45,11 @@ namespace Server.Misc
                     if( Core.ML )
                     {
                         string[] disallowed = ProfanityProtection.Disallowed;
+                        string lowered = name.ToLower();
 
                         for( int i = 0; i < disallowed.Length; i++ )
                         {
-                            if( name.IndexOf( disallowed[i] ) != -1 )
+                            if( lowered.IndexOf( disallowed[i] ) != -1 )
                             {
                                 from.SendLocalizedMessage( 1072622 ); // That name isn't very polite.
                                 return;
