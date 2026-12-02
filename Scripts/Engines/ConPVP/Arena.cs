@@ -477,10 +477,10 @@ namespace Server.Engines.ConPVP
                 else
                     p = offsets[offsets.Length - 1];
 
-                p.X = (p.X * matrix[0, 0]) + (p.Y * matrix[0, 1]);
-                p.Y = (p.X * matrix[1, 0]) + (p.Y * matrix[1, 1]);
+                int offsetX = (p.X * matrix[0, 0]) + (p.Y * matrix[0, 1]);
+                int offsetY = (p.X * matrix[1, 0]) + (p.Y * matrix[1, 1]);
 
-                mob.MoveToWorld( new Point3D( start.X + p.X, start.Y + p.Y, start.Z ), m_Facet );
+                mob.MoveToWorld( new Point3D( start.X + offsetX, start.Y + offsetY, start.Z ), m_Facet );
                 mob.Direction = mob.GetDirectionTo( m_Wall );
 
                 m_Players.Add( mob );
