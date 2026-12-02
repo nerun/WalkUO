@@ -884,7 +884,7 @@ namespace Server.Guilds
                     bool inAlliance = ( myAlliance != null && myAlliance.IsMember( this ) );
                     
                     AllianceInfo otherAlliance = ((g != null) ? g.Alliance : null);
-                    bool otherInAlliance = ( otherAlliance != null && otherAlliance.IsMember( this ) );
+                    bool otherInAlliance = ( otherAlliance != null && otherAlliance.IsMember( g ) );
 
                     if( inAlliance )
                     {
@@ -902,7 +902,7 @@ namespace Server.Guilds
                     if( g != null )
                     {
                         if( status != WarStatus.Draw )
-                            status = (WarStatus)((int)status + 1 % 2);
+                            status = (WarStatus)(((int)status + 1) % 2);
 
                         if( otherInAlliance )
                         {
