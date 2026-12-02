@@ -124,6 +124,9 @@ namespace Server.Engines.Quests.Necro
         {
             base.OnDeath( c );
 
+            if ( m_Necromancer == null )
+                return;
+
             QuestSystem qs = m_Necromancer.Quest;
 
             if ( qs is DarkTidesQuest && qs.FindObjective( typeof( FindMardothEndObjective ) ) == null )
