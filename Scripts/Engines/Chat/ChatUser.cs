@@ -256,7 +256,7 @@ namespace Server.Engines.Chat
             if ( user == null )
                 return;
 
-            for ( int i = 0; i < user.m_Ignoring.Count; ++i )
+            for ( int i = user.m_Ignoring.Count - 1; i >= 0; --i )
                 user.m_Ignoring[i].RemoveIgnored( user );
 
             if ( m_Users.Contains( user ) )
