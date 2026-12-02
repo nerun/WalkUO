@@ -114,7 +114,7 @@ namespace Server.Engines.Quests.Necro
             m_Maabus = reader.ReadMobile() as Maabus;
             m_SpawnLocation = reader.ReadPoint3D();
 
-            Sleep();
+            Timer.DelayCall( TimeSpan.Zero, new TimerCallback( Sleep ) );
         }
     }
 
