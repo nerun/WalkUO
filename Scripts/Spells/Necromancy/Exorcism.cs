@@ -166,7 +166,7 @@ namespace Server.Spells.Necromancy
             else
                 locList = new Point3D[0];
 
-            Point3D closest = Point3D.Zero;
+            Point3D closest = m.Location;
             double minDist = double.MaxValue;
 
             for( int i = 0; i < locList.Length; i++ )
