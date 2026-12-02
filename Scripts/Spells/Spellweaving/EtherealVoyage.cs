@@ -83,18 +83,24 @@ namespace Server.Spells.Spellweaving
 
             TimeSpan duration = TimeSpan.FromSeconds( 12 + (int)(skill / 24) + (FocusLevel * 2) );
 
-            Timer.DelayCall<Mobile>( duration, new TimerStateCallback<Mobile>( RemoveEffect ), Caster );
+            Timer.DelayCall<Mobile>( duration, new TimerStateCallback<Mobile>( Expire ), Caster );
 
             Caster.BeginAction( typeof( EtherealVoyageSpell ) );    //Cannot cast this spell for another 5 minutes(300sec) after effect removed.
 
             BuffInfo.AddBuff( Caster, new BuffInfo( BuffIcon.EtherealVoyage, 1031613, 1075805, duration, Caster ) );
         }
 
+        private void Expire( Mobile m )
+        {
+            TransformContext context = TransformationSpellHelper.GetContext( m );
+
+            if( context != null && context.Spell == this )
+                TransformationSpellHelper.RemoveContext( m, context, true );
+        }
+
         public override void RemoveEffect( Mobile m )
         {
             m.SendLocalizedMessage( 1074771 ); // You are no longer under the effects of Ethereal Voyage.
-
-            TransformationSpellHelper.RemoveContext( m, true );
 
             Timer.DelayCall( TimeSpan.FromMinutes( 5 ), delegate
             {
