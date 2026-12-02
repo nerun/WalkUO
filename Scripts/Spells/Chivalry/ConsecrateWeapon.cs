@@ -119,7 +119,7 @@ namespace Server.Spells.Chivalry
             {
                 m_Weapon.Consecrated = false;
                 Effects.PlaySound( m_Weapon.GetWorldLocation(), m_Weapon.Map, 0x1F8 );
-                m_Table.Remove( this );
+                m_Table.Remove( m_Weapon );
             }
         }
     }
