@@ -70,6 +70,8 @@ namespace Server.Spells.Spellweaving
 
                     if( !CheckResisted( m ) )    //No message on resist
                     {
+                        StopDebuffing( m, false );
+
                         m_Table[m] = new EssenceOfWindInfo( m, fcMalus, ssiMalus, duration );
 
                         BuffInfo.AddBuff( m, new BuffInfo( BuffIcon.EssenceOfWind, 1075802, duration, m, String.Format( "{0}\t{1}", fcMalus.ToString(), ssiMalus.ToString() ) ) );
