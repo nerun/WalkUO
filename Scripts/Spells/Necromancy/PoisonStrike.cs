@@ -104,7 +104,7 @@ namespace Server.Spells.Necromancy
                             num = 3;
 
                         Caster.DoHarmful( targ );
-                        SpellHelper.Damage( this, targ, ((m.Player && Caster.Player) ? pvpDamage : pvmDamage) / num, 0, 0, 0, 100, 0 );
+                        SpellHelper.Damage( this, targ, ((targ.Player && Caster.Player) ? pvpDamage : pvmDamage) / num, 0, 0, 0, 100, 0 );
                     }
                 }
             }
