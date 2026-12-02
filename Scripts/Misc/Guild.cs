@@ -228,6 +228,9 @@ namespace Server.Guilds
                     break;
                 }
             }
+
+            if( !m_Alliances.ContainsKey( m_Name.ToLower() ) )
+                m_Alliances.Add( m_Name.ToLower(), this );
         }
 
         public void AddPendingGuild( Guild g )
