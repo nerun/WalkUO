@@ -141,6 +141,14 @@ namespace Server.Items
         {
         }
 
+        public override void OnAfterDelete()
+        {
+            base.OnAfterDelete();
+
+            if ( m_Timer != null )
+                m_Timer.Stop();
+        }
+
         private void GiveResources()
         {
             switch ( m_CartType )
