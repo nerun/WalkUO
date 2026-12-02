@@ -61,6 +61,7 @@ namespace Server.Engines.ConPVP
     public class TournamentRegistrar : Banker
     {
         private TournamentController m_Tournament;
+        private Timer m_AnnounceTimer;
 
         [CommandProperty( AccessLevel.GameMaster )]
         public TournamentController Tournament{ get{ return m_Tournament; } set{ m_Tournament = value; } }
@@ -68,7 +69,17 @@ namespace Server.Engines.ConPVP
         [Constructable]
         public TournamentRegistrar()
         {
-            Timer.DelayCall( TimeSpan.FromSeconds( 30.0 ), TimeSpan.FromSeconds( 30.0 ), new TimerCallback( Announce_Callback ) );
+            m_AnnounceTimer = Timer.DelayCall( TimeSpan.FromSeconds( 30.0 ), TimeSpan.FromSeconds( 30.0 ), new TimerCallback( Announce_Callback ) );
+        }
+
+        public override void OnAfterDelete()
+        {
+            if ( m_AnnounceTimer != null )
+                m_AnnounceTimer.Stop();
+
+            m_AnnounceTimer = null;
+
+            base.OnAfterDelete();
         }
 
         private void Announce_Callback()
@@ -150,7 +161,7 @@ namespace Server.Engines.ConPVP
                 }
             }
 
-            Timer.DelayCall( TimeSpan.FromSeconds( 30.0 ), TimeSpan.FromSeconds( 30.0 ), new TimerCallback( Announce_Callback ) );
+            m_AnnounceTimer = Timer.DelayCall( TimeSpan.FromSeconds( 30.0 ), TimeSpan.FromSeconds( 30.0 ), new TimerCallback( Announce_Callback ) );
         }
     }
 
