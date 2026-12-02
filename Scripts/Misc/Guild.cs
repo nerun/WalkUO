@@ -118,6 +118,20 @@ namespace Server.Guilds
         public void CalculateAllianceLeader()
         {
             m_Leader = ((m_Members.Count >= 2) ? m_Members[Utility.Random( m_Members.Count )] : null);
+            UpdateLinks();
+        }
+
+        // The leading guild holds the AllianceInfo, every other guild refers to it through the leader.
+        public void UpdateLinks()
+        {
+            if( m_Leader == null || !(m_Members.Contains( m_Leader ) || m_PendingMembers.Contains( m_Leader )) )
+                return;
+
+            for( int i = 0; i < m_Members.Count; i++ )
+                m_Members[i].SetAllianceLink( this, m_Leader );
+
+            for( int i = 0; i < m_PendingMembers.Count; i++ )
+                m_PendingMembers[i].SetAllianceLink( this, m_Leader );
         }
 
         public void CheckLeader()
@@ -147,6 +161,8 @@ namespace Server.Guilds
 
                 if( m_Leader == null )
                     CalculateAllianceLeader();
+                else
+                    UpdateLinks();
             }
         }
 
@@ -748,11 +764,7 @@ namespace Server.Guilds
 
                 if( value != null )
                 {
-                    
-                    if( value.Leader == this )
-                        m_AllianceInfo = value;
-                    else
-                        m_AllianceLeader = value.Leader;
+                    SetAllianceLink( value, value.Leader );
 
                     value.AddPendingGuild( this );
                 }
@@ -761,6 +773,20 @@ namespace Server.Guilds
                     m_AllianceInfo = null;
                     m_AllianceLeader = null;
                 }
+            }
+        }
+
+        public void SetAllianceLink( AllianceInfo alliance, Guild leader )
+        {
+            if( leader == this )
+            {
+                m_AllianceInfo = alliance;
+                m_AllianceLeader = null;
+            }
+            else
+            {
+                m_AllianceInfo = null;
+                m_AllianceLeader = leader;
             }
         }
 
@@ -1403,7 +1429,10 @@ namespace Server.Guilds
             AllianceInfo alliance = this.Alliance;
 
             if( alliance != null )
+            {
                 alliance.CheckLeader();
+                alliance.UpdateLinks();
+            }
 
             alliance = this.Alliance;    //CheckLeader could possibly change the value of this.Alliance
 
