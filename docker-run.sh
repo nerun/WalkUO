@@ -1,7 +1,7 @@
 #!/bin/sh
 
 # Edit this line
-CLIENT_PATH="/mnt/data1/Jogos/UO/Client"
+CLIENT_PATH="/full/path/to/yours/UO/Client/folder"
 
 # Check if it's running in the correct folder.
 error_path() {
@@ -35,6 +35,9 @@ if [ ! -d "$CLIENT_PATH" ]; then
     echo "The '$CLIENT_PATH' folder was not found."
     exit 1
 fi
+
+sed -Ei 's|(private static string CustomPath =) null;|\1 @"/UO/Client";|' ./Scripts/Misc/DataPath.cs
+sed -Ei 's|<!--(<dllmap.+/>)-->|\1|' WalkUO.exe.config
 
 # Run
 docker run --rm -it \
