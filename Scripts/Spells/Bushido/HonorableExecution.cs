@@ -202,7 +202,10 @@ namespace Server.Spells.Bushido
         {
             HonorableExecutionInfo info = (HonorableExecutionInfo)state;
 
-            RemovePenalty( info.m_Mobile );
+            info.Clear();
+
+            if ( m_Table[info.m_Mobile] == info )
+                m_Table.Remove( info.m_Mobile );
         }
     }
 }
