@@ -2575,7 +2575,34 @@ namespace Server.Engines.ConPVP
 
         public void Start( Arena arena, Tournament tourny )
         {
-            TournyParticipant first = (TournyParticipant)m_Participants[0];
+            TournyParticipant first = null;
+            int teams = 0;
+
+            for ( int i = 0; i < m_Participants.Count; ++i )
+            {
+                TournyParticipant check = (TournyParticipant)m_Participants[i];
+
+                if ( check.Players.Count == 0 )
+                    continue;
+
+                if ( first == null )
+                    first = check;
+
+                ++teams;
+            }
+
+            if ( teams < 2 )
+            {
+                // Nobody to fight against
+                if ( first != null )
+                {
+                    m_Winner = first;
+                    first.WonMatch( this );
+                    tourny.HandleWon( arena, this, first );
+                }
+
+                return;
+            }
 
             DuelContext dc = new DuelContext( (Mobile)first.Players[0], tourny.Ruleset.Layout, false );
             dc.Ruleset.Options.SetAll(false);
