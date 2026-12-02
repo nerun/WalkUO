@@ -369,6 +369,7 @@ namespace Server.Engines.ConPVP
         public void Delete()
         {
              Active = false;
+             Tournament = null;
 
              if ( m_Region != null )
                  m_Region.Unregister();
