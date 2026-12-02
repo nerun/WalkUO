@@ -1718,7 +1718,7 @@ namespace Server.Engines.ConPVP
             if ( tieType == TieType.FullElimination && remaining.Count >= m_Undefeated.Count )
                 tieType = TieType.FullAdvancement;
 
-            switch ( m_TieType )
+            switch ( tieType )
             {
                 case TieType.FullAdvancement:
                 {
