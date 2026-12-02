@@ -110,8 +110,11 @@ namespace Server.Spells.Mysticism
 
                     var resistedReduction = reduction - ( m.Skills[SkillName.MagicResist].Value / 800.0 );
 
-                    m.Stam -= (int) ( m.StamMax * resistedReduction );
-                    m.Mana -= (int) ( m.ManaMax * resistedReduction );
+                    if ( resistedReduction > 0 )
+                    {
+                        m.Stam -= (int) ( m.StamMax * resistedReduction );
+                        m.Mana -= (int) ( m.ManaMax * resistedReduction );
+                    }
                 }
             }
 
