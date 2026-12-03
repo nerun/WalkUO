@@ -491,6 +491,25 @@ namespace Server.Spells.Ninjitsu
                 {
                     m_Caster.SendLocalizedMessage(1060174, mana.ToString()); // You must have at least ~1_MANA_REQUIREMENT~ Mana to use this ability.
                 }
+                else if (!m_Caster.CheckAlive())
+                {
+                }
+                else if (!m_Caster.CanBeginAction(typeof(PolymorphSpell)))
+                {
+                    m_Caster.SendLocalizedMessage(1061628); // You can't do that while polymorphed.
+                }
+                else if (TransformationSpellHelper.UnderTransformation(m_Caster))
+                {
+                    m_Caster.SendLocalizedMessage(1063219); // You cannot mimic an animal while in that form.
+                }
+                else if (DisguiseTimers.IsDisguised(m_Caster))
+                {
+                    m_Caster.SendLocalizedMessage(1061631); // You can't do that while disguised.
+                }
+                else if (!m_Caster.CanBeginAction(typeof(IncognitoSpell)) || m_Caster.IsBodyMod || GetContext(m_Caster) != null)
+                {
+                    m_Caster.SendLocalizedMessage(1063108); // You cannot use this ability right now.
+                }
                 else if( ( m_Caster is PlayerMobile ) && ( m_Caster as PlayerMobile ).MountBlockReason != BlockMountType.None )
                 {
                     m_Caster.SendLocalizedMessage( 1063108 ); // You cannot use this ability right now.

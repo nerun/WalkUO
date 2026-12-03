@@ -98,7 +98,7 @@ namespace Server.Spells.Sixth
 
                     if ( Core.AOS )
                     {
-                        damage = m_Spell.GetNewAosDamage( 40, 1, 5, m_Defender );
+                        damage = m_Spell.GetNewAosDamage( 40, 1, 5, m_Target );
                     }
                     else
                     {

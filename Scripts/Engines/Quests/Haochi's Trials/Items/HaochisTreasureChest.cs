@@ -43,6 +43,9 @@ namespace Server.Engines.Quests.Samurai
 
         private void GenerateTreasure()
         {
+            if ( Deleted )
+                return;
+
             for ( int i = this.Items.Count - 1; i >= 0; i-- )
                 this.Items[i].Delete();
 

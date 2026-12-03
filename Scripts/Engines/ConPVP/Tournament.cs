@@ -61,6 +61,7 @@ namespace Server.Engines.ConPVP
     public class TournamentRegistrar : Banker
     {
         private TournamentController m_Tournament;
+        private Timer m_AnnounceTimer;
 
         [CommandProperty( AccessLevel.GameMaster )]
         public TournamentController Tournament{ get{ return m_Tournament; } set{ m_Tournament = value; } }
@@ -68,7 +69,17 @@ namespace Server.Engines.ConPVP
         [Constructable]
         public TournamentRegistrar()
         {
-            Timer.DelayCall( TimeSpan.FromSeconds( 30.0 ), TimeSpan.FromSeconds( 30.0 ), new TimerCallback( Announce_Callback ) );
+            m_AnnounceTimer = Timer.DelayCall( TimeSpan.FromSeconds( 30.0 ), TimeSpan.FromSeconds( 30.0 ), new TimerCallback( Announce_Callback ) );
+        }
+
+        public override void OnAfterDelete()
+        {
+            if ( m_AnnounceTimer != null )
+                m_AnnounceTimer.Stop();
+
+            m_AnnounceTimer = null;
+
+            base.OnAfterDelete();
         }
 
         private void Announce_Callback()
@@ -150,7 +161,7 @@ namespace Server.Engines.ConPVP
                 }
             }
 
-            Timer.DelayCall( TimeSpan.FromSeconds( 30.0 ), TimeSpan.FromSeconds( 30.0 ), new TimerCallback( Announce_Callback ) );
+            m_AnnounceTimer = Timer.DelayCall( TimeSpan.FromSeconds( 30.0 ), TimeSpan.FromSeconds( 30.0 ), new TimerCallback( Announce_Callback ) );
         }
     }
 
@@ -1623,7 +1634,7 @@ namespace Server.Engines.ConPVP
                 {
                     m_GroupType = (GroupingType)reader.ReadEncodedInt();
                     m_TieType = (TieType)reader.ReadEncodedInt();
-                    m_SignupPeriod = reader.ReadTimeSpan();
+                    m_SuddenDeath = reader.ReadTimeSpan();
 
                     goto case 0;
                 }
@@ -1668,7 +1679,10 @@ namespace Server.Engines.ConPVP
         public void HandleTie( Arena arena, TournyMatch match, ArrayList remaining )
         {
             if ( remaining.Count == 1 )
-                HandleWon( arena, match, (TournyParticipant)remaining[0] );
+            {
+                match.Winner = (TournyParticipant)remaining[0];
+                HandleWon( arena, match, match.Winner );
+            }
 
             if ( remaining.Count < 2 )
                 return;
@@ -1718,10 +1732,12 @@ namespace Server.Engines.ConPVP
             if ( tieType == TieType.FullElimination && remaining.Count >= m_Undefeated.Count )
                 tieType = TieType.FullAdvancement;
 
-            switch ( m_TieType )
+            switch ( tieType )
             {
                 case TieType.FullAdvancement:
                 {
+                    match.Tied = true;
+
                     sb.AppendFormat( "In accordance with the rules, {0} parties are advanced.", whole );
                     break;
                 }
@@ -1729,6 +1745,8 @@ namespace Server.Engines.ConPVP
                 {
                     for ( int j = 0; j < remaining.Count; ++j )
                         m_Undefeated.Remove( remaining[j] );
+
+                    match.Tied = true;
 
                     sb.AppendFormat( "In accordance with the rules, {0} parties are eliminated.", whole );
                     break;
@@ -1742,6 +1760,8 @@ namespace Server.Engines.ConPVP
                         if ( remaining[i] != advanced )
                             m_Undefeated.Remove( remaining[i] );
                     }
+
+                    match.Winner = advanced;
 
                     if ( advanced != null )
                         sb.AppendFormat( "In accordance with the rules, {0} {1} advanced.", advanced.NameList, advanced.Players.Count == 1 ? "is" : "are" );
@@ -1766,6 +1786,8 @@ namespace Server.Engines.ConPVP
                             m_Undefeated.Remove( remaining[i] );
                     }
 
+                    match.Winner = advanced;
+
                     if ( advanced != null )
                         sb.AppendFormat( "In accordance with the rules, {0} {1} advanced.", advanced.NameList, advanced.Players.Count == 1 ? "is" : "are" );
 
@@ -1788,6 +1810,8 @@ namespace Server.Engines.ConPVP
                         if ( remaining[i] != advanced )
                             m_Undefeated.Remove( remaining[i] );
                     }
+
+                    match.Winner = advanced;
 
                     if ( advanced != null )
                         sb.AppendFormat( "In accordance with the rules, {0} {1} advanced.", advanced.NameList, advanced.Players.Count == 1 ? "is" : "are" );
@@ -1923,6 +1947,8 @@ namespace Server.Engines.ConPVP
                             GiveAwards( part.Players, TrophyRank.Silver, cash / 2 );
                     }
 
+                    ArrayList finalists = match.Participants;
+
                     PyramidLevel next = m_Pyramid.Levels[m_Pyramid.Levels.Count - 2] as PyramidLevel;
 
                     if ( next.Matches.Count > 2 )
@@ -1937,7 +1963,7 @@ namespace Server.Engines.ConPVP
                         {
                             TournyParticipant part = (TournyParticipant) match.Participants[j];
 
-                            if ( part != winner )
+                            if ( part != winner && !finalists.Contains( part ) )
                                 GiveAwards( part.Players, TrophyRank.Bronze, cash / 4 );
                         }
                     }
@@ -2171,7 +2197,7 @@ namespace Server.Engines.ConPVP
                     {
                         TournyMatch match = (TournyMatch)activeLevel.Matches[i];
 
-                        if ( match.Winner == null )
+                        if ( match.Winner == null && !match.Tied )
                         {
                             stillGoing = true;
 
@@ -2525,6 +2551,7 @@ namespace Server.Engines.ConPVP
     {
         private ArrayList m_Participants;
         private TournyParticipant m_Winner;
+        private bool m_Tied;
         private DuelContext m_Context;
 
         public ArrayList Participants
@@ -2537,6 +2564,13 @@ namespace Server.Engines.ConPVP
         {
             get{ return m_Winner; }
             set{ m_Winner = value; }
+        }
+
+        // Concluded by a tie rule that does not pick a single winner
+        public bool Tied
+        {
+            get{ return m_Tied; }
+            set{ m_Tied = value; }
         }
 
         public DuelContext Context
@@ -2552,7 +2586,34 @@ namespace Server.Engines.ConPVP
 
         public void Start( Arena arena, Tournament tourny )
         {
-            TournyParticipant first = (TournyParticipant)m_Participants[0];
+            TournyParticipant first = null;
+            int teams = 0;
+
+            for ( int i = 0; i < m_Participants.Count; ++i )
+            {
+                TournyParticipant check = (TournyParticipant)m_Participants[i];
+
+                if ( check.Players.Count == 0 )
+                    continue;
+
+                if ( first == null )
+                    first = check;
+
+                ++teams;
+            }
+
+            if ( teams < 2 )
+            {
+                // Nobody to fight against
+                if ( first != null )
+                {
+                    m_Winner = first;
+                    first.WonMatch( this );
+                    tourny.HandleWon( arena, this, first );
+                }
+
+                return;
+            }
 
             DuelContext dc = new DuelContext( (Mobile)first.Players[0], tourny.Ruleset.Layout, false );
             dc.Ruleset.Options.SetAll(false);

@@ -181,6 +181,9 @@ namespace Server.Spells.Necromancy
                 {
                 }
                 #endregion
+                else if ( !m_From.CheckAlive() )
+                {
+                }
                 else if ( check != null && !check.Deleted )
                 {
                     m_From.SendLocalizedMessage( 1061605 ); // You already have a familiar.

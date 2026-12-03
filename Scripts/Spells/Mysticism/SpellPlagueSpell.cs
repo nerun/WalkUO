@@ -200,7 +200,7 @@ namespace Server.Spells.Mysticism
                         SpellHelper.Damage( m_Owner, m_Target, damage, 0, types[0], types[1], types[2], types[3] );
 
                         if ( m_Explosions >= 3 )
-                            EndPlague();
+                            EndPlague( m_Target.Alive );
                     }
                 }
             }

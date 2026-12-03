@@ -71,6 +71,14 @@ namespace Server.Items
         {
         }
 
+        public override void OnAfterDelete()
+        {
+            base.OnAfterDelete();
+
+            if ( m_Timer != null )
+                m_Timer.Stop();
+        }
+
         private void GiveLogs()
         {
             m_Logs = Math.Min( 100, m_Logs + 10 );

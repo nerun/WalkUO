@@ -52,7 +52,7 @@ namespace Server.Spells.Spellweaving
             {
                 Caster.SendLocalizedMessage( 500237 ); // Target can not be seen.
             }
-            if( m_Table.ContainsKey( m ) )
+            else if( m_Table.ContainsKey( m ) )
             {
                 Caster.SendLocalizedMessage( 501775 ); // This spell is already in effect.
             }
@@ -83,7 +83,9 @@ namespace Server.Spells.Spellweaving
                     Timer.DelayCall( duration,
                         delegate
                         {
-                            if( StopEffect( m ) )
+                            GiftOfRenewalInfo current;
+
+                            if( m_Table.TryGetValue( m, out current ) && current == info && StopEffect( m ) )
                             {
                                 m.PlaySound( 0x455 );
                                 m.SendLocalizedMessage( 1075071 ); // The Gift of Renewal has faded.

@@ -228,6 +228,15 @@ namespace Server.Misc
                 if ( skill.Base <= 10.0 )
                     toGain = Utility.Random( 4 ) + 1;
 
+                #region Scroll of Alacrity
+                PlayerMobile pm = from as PlayerMobile;
+
+                if ( pm != null && skill.SkillName == pm.AcceleratedSkill && pm.AcceleratedStart > DateTime.UtcNow )
+                    toGain *= Utility.RandomMinMax(2, 5);
+                #endregion
+
+                toGain = Math.Min( toGain, skill.CapFixedPoint - skill.BaseFixedPoint );
+
                 Skills skills = from.Skills;
 
                 if ( from.Player && ( skills.Total / skills.Cap ) >= Utility.RandomDouble() )//( skills.Total >= skills.Cap )
@@ -243,13 +252,6 @@ namespace Server.Misc
                         }
                     }
                 }
-
-                #region Scroll of Alacrity
-                PlayerMobile pm = from as PlayerMobile;
-
-                if ( pm != null && skill.SkillName == pm.AcceleratedSkill && pm.AcceleratedStart > DateTime.UtcNow )
-                    toGain *= Utility.RandomMinMax(2, 5);
-                #endregion
 
                 if ( !from.Player || (skills.Total + toGain) <= skills.Cap )
                 {

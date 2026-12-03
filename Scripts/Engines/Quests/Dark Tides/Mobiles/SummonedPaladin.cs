@@ -83,6 +83,15 @@ namespace Server.Engines.Quests.Necro
             {
                 if ( m_Necromancer == null || m_Necromancer.Deleted || m_Necromancer.Map == Map.Internal )
                 {
+                    // The calling scroll is already spent, so the paladin can not be summoned again
+                    if ( m_Necromancer != null && !m_Necromancer.Deleted )
+                    {
+                        QuestSystem quest = m_Necromancer.Quest;
+
+                        if ( quest is DarkTidesQuest && quest.FindObjective( typeof( FindMardothEndObjective ) ) == null )
+                            quest.AddObjective( new FindMardothEndObjective( false ) );
+                    }
+
                     Delete();
                     return;
                 }
@@ -123,6 +132,9 @@ namespace Server.Engines.Quests.Necro
         public override void OnDeath( Container c )
         {
             base.OnDeath( c );
+
+            if ( m_Necromancer == null )
+                return;
 
             QuestSystem qs = m_Necromancer.Quest;
 

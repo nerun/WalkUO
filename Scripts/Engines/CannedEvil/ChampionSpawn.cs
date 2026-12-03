@@ -306,7 +306,7 @@ namespace Server.Engines.CannedEvil
         {
             get
             {
-                return ( m_SPawnSzMod * ( 250 / 12 ) ) - ( Level * m_SPawnSzMod );
+                return ( SpawnSzMod * ( 250 / 12 ) ) - ( Level * SpawnSzMod );
             }
         }
 
@@ -603,9 +603,9 @@ namespace Server.Engines.CannedEvil
                                 if( VirtueHelper.Award( killer, VirtueName.Valor, pointsToGain, ref gainedPath ) )
                                 {
                                     if( gainedPath )
-                                        m.SendLocalizedMessage( 1054032 ); // You have gained a path in Valor!
+                                        killer.SendLocalizedMessage( 1054032 ); // You have gained a path in Valor!
                                     else
-                                        m.SendLocalizedMessage( 1054030 ); // You have gained in Valor!
+                                        killer.SendLocalizedMessage( 1054030 ); // You have gained in Valor!
 
                                     //No delay on Valor gains
                                 }
@@ -688,7 +688,7 @@ namespace Server.Engines.CannedEvil
             if( !m_Active || Deleted || m_Champion != null )
                 return;
 
-            while( m_Creatures.Count < ( ( m_SPawnSzMod * ( 200 / 12 ) ) ) - ( GetSubLevel() * ( m_SPawnSzMod * ( 40 / 12 ) ) ) )
+            while( m_Creatures.Count < ( ( SpawnSzMod * ( 200 / 12 ) ) ) - ( GetSubLevel() * ( SpawnSzMod * ( 40 / 12 ) ) ) )
             {
                 Mobile m = Spawn();
 
@@ -1030,7 +1030,16 @@ namespace Server.Engines.CannedEvil
             if( m_Champion != null && !m_Champion.Player )
                 m_Champion.Delete();
 
-            Stop();
+            // Stop() does nothing once the spawn is deleted
+            if( m_Timer != null )
+                m_Timer.Stop();
+
+            m_Timer = null;
+
+            if( m_RestartTimer != null )
+                m_RestartTimer.Stop();
+
+            m_RestartTimer = null;
 
             UpdateRegion();
         }

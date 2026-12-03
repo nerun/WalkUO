@@ -45,7 +45,8 @@ namespace Server.Items
                     stew.Visible = false;
 
                     BreadLoaf hagstew = new BreadLoaf();        //this decides your fillrate
-                    hagstew.Eat(from);
+                    if ( !hagstew.Eat(from) )
+                        hagstew.Delete();
 
                     Timer m_timer = new ShowStew(stew);
                     m_timer.Start();

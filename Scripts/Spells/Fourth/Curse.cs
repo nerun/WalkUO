@@ -52,6 +52,11 @@ namespace Server.Spells.Fourth
         {
             Mobile m = (Mobile)state;
 
+            Timer t = (Timer)m_UnderEffect[m];
+
+            if ( t != null )
+                t.Stop();
+
             m_UnderEffect.Remove( m );
 
             m.UpdateResistances();

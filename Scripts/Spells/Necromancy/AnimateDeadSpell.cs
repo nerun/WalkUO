@@ -297,17 +297,28 @@ namespace Server.Spells.Necromancy
             if ( list.Count > 3 )
                 Timer.DelayCall( TimeSpan.Zero, new TimerCallback( list[0].Kill ) );
 
-            Timer.DelayCall( TimeSpan.FromSeconds( 2.0 ), TimeSpan.FromSeconds( 2.0 ), new TimerStateCallback( Summoned_Damage ), summoned );
+            new SummonedDamageTimer( summoned ).Start();
         }
 
-        private static void Summoned_Damage( object state )
+        private class SummonedDamageTimer : Timer
         {
-            Mobile mob = (Mobile)state;
+            private Mobile m_Mobile;
 
-            if ( mob.Hits > 0 )
-                --mob.Hits;
-            else
-                mob.Kill();
+            public SummonedDamageTimer( Mobile mob ) : base( TimeSpan.FromSeconds( 2.0 ), TimeSpan.FromSeconds( 2.0 ) )
+            {
+                m_Mobile = mob;
+                Priority = TimerPriority.TwoFiftyMS;
+            }
+
+            protected override void OnTick()
+            {
+                if ( m_Mobile.Deleted )
+                    Stop();
+                else if ( m_Mobile.Hits > 0 )
+                    --m_Mobile.Hits;
+                else
+                    m_Mobile.Kill();
+            }
         }
 
         private static void SummonDelay_Callback( object state )

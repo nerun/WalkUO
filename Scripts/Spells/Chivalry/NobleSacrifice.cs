@@ -59,7 +59,7 @@ namespace Server.Spells.Chivalry
 
                 foreach ( Mobile m in Caster.GetMobilesInRange( 3 ) ) // TODO: Validate range
                 {
-                    if ( m is BaseCreature && ((BaseCreature)m).IsAnimatedDead )
+                    if ( m is BaseCreature && (((BaseCreature)m).IsAnimatedDead || m.IsDeadBondedPet) )
                         continue;
 
                     if ( Caster != m && m.InLOS( Caster ) && Caster.CanBeBeneficial( m, false, true ) && !(m is Golem) )

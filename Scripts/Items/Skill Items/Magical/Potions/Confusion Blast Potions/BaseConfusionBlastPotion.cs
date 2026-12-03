@@ -109,7 +109,7 @@ namespace Server.Items
                 ThrowTarget targ = m_Users[ i ].Target as ThrowTarget;
 
                 if ( targ != null && targ.Potion == this )
-                    Target.Cancel( from );
+                    Target.Cancel( m_Users[ i ] );
             }
 
             // Effects

@@ -102,7 +102,7 @@ namespace Server.Spells.Necromancy
             {
                 m_Weapon.Cursed = false;
                 Effects.PlaySound( m_Weapon.GetWorldLocation(), m_Weapon.Map, 0xFA );
-                m_Table.Remove( this );
+                m_Table.Remove( m_Weapon );
             }
         }
 
