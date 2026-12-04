@@ -12,20 +12,14 @@ docker build -t walkuo .
 
 ### 2. Compile and Run Server
 
-Open `docker-run.sh` and find:
-
-```bash
-CLIENT_PATH="/full/path/to/yours/UO/Client/folder"
-```
-
-Change to... Well... The full path to yours UO Client folder.
-
 Run from within **WalkUO** folder:
 
 ```bash
 chmod +x docker-run.sh
-./docker-build.sh
+./docker-run.sh
 ```
+
+If no UO client folder is set in `Scripts/Misc/DataPath.cs` (`CustomPath`), the script asks for it (`~` and `$HOME` are expanded) and saves it there. The container mounts the client at the same path, so the setting also works when running the server without Docker.
 
 ### 3. Connect
 
