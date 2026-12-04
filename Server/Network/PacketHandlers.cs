@@ -2646,6 +2646,11 @@ namespace Server.Network
             {
                 ServerInfo si = info[index];
 
+                // One pending auth ID per login connection, so repeated 0xA0 packets
+                // cannot evict other players' entries from the window.
+                if ( state.m_AuthID != 0 )
+                    m_AuthIDWindow.Remove( state.m_AuthID );
+
                 state.m_AuthID = PlayServerAck.m_AuthID = GenerateAuthID( state );
 
                 state.SentFirstPacket = false;
