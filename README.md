@@ -8,9 +8,21 @@ WalkUO is a fork of RunUO, an Ultima Online server emulator, focused on long-ter
 
 ## Configuration
 
-### 1. Update DataPath
+### 1. Set the UO client folder (DataPath)
 
-Open `Scripts/Misc/DataPath.cs` and find:
+On Windows, the server finds the Ultima Online client through the registry. If it is not found (always the case on Linux), the server asks for the folder on startup:
+
+```console
+Enter the Ultima Online directory:
+> ~/UO/Client
+Save this directory as CustomPath in Scripts/Misc/DataPath.cs? (y/n)
+```
+
+- `~`, `$HOME`, `${VAR}` and `%VAR%` are expanded.
+- If the folder does not exist, the server asks again. Leave it empty to skip.
+- Press `y` to save it, so the server does not ask again on later runs.
+
+Alternatively, open `Scripts/Misc/DataPath.cs` and find:
 
 ```csharp
 private static string CustomPath = null;
@@ -19,7 +31,7 @@ private static string CustomPath = null;
 Change to:
 
 ```csharp
-private static string CustomPath = @"/full/path/to/yours/UO/Client/folder";
+private static string CustomPath = @"/full/path/to/your/UO/Client/folder";
 ```
 
 ### 2. If Linux, also update WalkUO.exe.config
