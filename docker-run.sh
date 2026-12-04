@@ -20,7 +20,7 @@ if [ ! -f 'WalkUO.exe' ]; then
 
     # Compile WalkUO.exe using the walkuo image
     docker run --rm -it -v "$(pwd)":/app:Z walkuo \
-      sh -c "TERM=dumb mcs -langversion:5 -optimize+ -unsafe -t:exe -out:WalkUO.exe -win32icon:Server/walkuo.ico -nowarn:219,414 -d:NEWTIMERS -d:NEWPARENT -d:MONO -reference:System.Drawing -recurse:'Server/*.cs'"
+      sh -c "TERM= mcs -langversion:5 -optimize+ -unsafe -t:exe -out:WalkUO.exe -win32icon:Server/walkuo.ico -nowarn:219,414 -d:NEWTIMERS -d:NEWPARENT -d:MONO -reference:System.Drawing -recurse:'Server/*.cs'"
 
     if [ ! -f 'WalkUO.exe' ]; then
         echo "The compilation must have failed. The WalkUO.exe executable was not found."

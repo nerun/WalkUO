@@ -61,18 +61,20 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc /optimize /unsafe /t:exe /ou
 #### Linux (MONO)
 
 ```console
-TERM=dumb mcs -langversion:5 -optimize+ -unsafe -t:exe -out:WalkUO.exe -win32icon:Server/walkuo.ico -nowarn:219,414 -d:NEWTIMERS -d:NEWPARENT -d:MONO -reference:System.Drawing -recurse:'Server/*.cs'
+TERM= mcs -langversion:5 -optimize+ -unsafe -t:exe -out:WalkUO.exe -win32icon:Server/walkuo.ico -nowarn:219,414 -d:NEWTIMERS -d:NEWPARENT -d:MONO -reference:System.Drawing -recurse:'Server/*.cs'
 ```
 
 To run the server:
 
 ```console
-TERM=dumb mono WalkUO.exe
+mono WalkUO.exe
 ```
 
 > [!note]
 >
-> `TERM=dumb` selects a minimal terminal definition to avoid Mono console initialization failures (`File must be smaller than 4K`) with larger terminfo entries. Use it for both compilation and execution.
+> `TERM=` (empty) avoids Mono console initialization failures (`File must be smaller than 4K`) with larger terminfo entries, such as `xterm-256color`, when compiling.
+>
+> When running, the server switches to `TERM=xterm-color` automatically when needed. It requires the ncurses terminfo database (e.g. the `ncurses-base`, `ncurses-term` or `ncurses-terminfo` package, depending on the distribution).
 
 ## Client
 
