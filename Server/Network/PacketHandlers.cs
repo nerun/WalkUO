@@ -178,10 +178,15 @@ namespace Server.Network
 
         public static void Register( int packetID, int length, bool ingame, OnPacketReceive onReceive )
         {
-            m_Handlers[packetID] = new PacketHandler( packetID, length, ingame, onReceive );
+            PacketHandler old = m_Handlers[packetID];
+            PacketHandler handler = new PacketHandler( packetID, length, ingame, onReceive );
 
-            if ( m_6017Handlers[packetID] == null )
-                m_6017Handlers[packetID] = new PacketHandler( packetID, length, ingame, onReceive );
+            m_Handlers[packetID] = handler;
+
+            // Mirror into the 6017 table unless Register6017 installed a dedicated handler,
+            // so script overrides of core packets also reach 6.0.1.7+ clients.
+            if ( m_6017Handlers[packetID] == null || m_6017Handlers[packetID] == old )
+                m_6017Handlers[packetID] = handler;
         }
 
         public static PacketHandler GetHandler( int packetID )
