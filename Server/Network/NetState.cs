@@ -1148,6 +1148,7 @@ namespace Server.Network {
         }
 
         private bool m_Disposing;
+        private int m_DisposeStarted;
 
         public bool IsDisposing { get { return m_Disposing; } }
 
@@ -1156,7 +1157,9 @@ namespace Server.Network {
         }
 
         public virtual void Dispose( bool flush ) {
-            if ( m_Socket == null || m_Disposing ) {
+            // Atomic guard: IO and main threads can dispose concurrently, and a double
+            // pass would return the receive buffer to the pool twice.
+            if ( m_Socket == null || Interlocked.Exchange( ref m_DisposeStarted, 1 ) != 0 ) {
                 return;
             }
 
