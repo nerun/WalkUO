@@ -36,6 +36,7 @@ namespace Server.Network
         private Queue<NetState> m_Queue;
         private Queue<NetState> m_WorkingQueue;
         private Queue<NetState> m_Throttled;
+        private HashSet<NetState> m_ThrottledSet;
 
         public MessagePump()
         {
@@ -62,6 +63,7 @@ namespace Server.Network
             m_Queue = new Queue<NetState>();
             m_WorkingQueue = new Queue<NetState>();
             m_Throttled = new Queue<NetState>();
+            m_ThrottledSet = new HashSet<NetState>();
         }
 
         public Listener[] Listeners
@@ -130,6 +132,8 @@ namespace Server.Network
             {
                 while ( m_Throttled.Count > 0 )
                     m_Queue.Enqueue( m_Throttled.Dequeue() );
+
+                m_ThrottledSet.Clear();
             }
         }
 
@@ -233,7 +237,11 @@ namespace Server.Network
                         ThrottlePacketCallback throttler = handler.ThrottleCallback;
 
                         if ( throttler != null && !throttler( ns ) ) {
-                            m_Throttled.Enqueue( ns );
+                            // OnReceive queues the state once per receive; keep a single
+                            // retry entry so copies do not pile up while it is throttled.
+                            if ( m_ThrottledSet.Add( ns ) )
+                                m_Throttled.Enqueue( ns );
+
                             return;
                         }
 
