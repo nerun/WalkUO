@@ -8,9 +8,7 @@ RUN apt-get update \
        libmono-system-data4.0-cil \
        libmono-system-web4.0-cil \
        libmono-system-windows-forms4.0-cil \
-    && rm -rf /var/lib/apt/lists/* \
-    # The server P/Invokes "libz"; slim images only ship libz.so.1
-    && ln -s /usr/lib/x86_64-linux-gnu/libz.so.1 /usr/lib/x86_64-linux-gnu/libz.so
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 CMD ["mono", "WalkUO.exe"]

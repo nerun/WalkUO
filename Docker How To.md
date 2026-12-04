@@ -1,6 +1,6 @@
 # Docker How To
 
-There is no need to update the `Scripts/Misc/DataPath.cs` and `WalkUO.exe.config`, the script will do it for you.
+There is no need to update the `Scripts/Misc/DataPath.cs`, the script will do it for you.
 
 ### 1. Build Docker Image
 

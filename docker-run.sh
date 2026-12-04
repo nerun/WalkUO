@@ -86,8 +86,6 @@ if [ ! -f 'WalkUO.exe' ]; then
 
 fi
 
-sed -Ei 's|<!--(<dllmap.+/>)-->|\1|' WalkUO.exe.config
-
 # Run
 docker run --rm -it \
   -p 2593:2593 \

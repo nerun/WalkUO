@@ -34,20 +34,6 @@ Change to:
 private static string CustomPath = @"/full/path/to/your/UO/Client/folder";
 ```
 
-### 2. If Linux, also update WalkUO.exe.config
-
-Open `WalkUO.exe.config` and find:
-
-```xml
-<!--<dllmap dll="libz" target="/lib/x86_64-linux-gnu/libz.so.1" />-->
-```
-
-Uncomment removing `<!--` and `-->`:
-
-```xml
-<dllmap dll="libz" target="/lib/x86_64-linux-gnu/libz.so.1" />
-```
-
 ## Build
 
 Inside the WalkUO folder, run the following command:
