@@ -1556,6 +1556,8 @@ namespace Server
 
             public void Worker()
             {
+                Exception error = null;
+
                 try {
                     while (true) {
                         MemoryStream mem;
@@ -1575,13 +1577,23 @@ namespace Server
                         if (mem.Length > 0)
                             mem.WriteTo(m_Owner.m_File);
                     }
-                } catch {
-                    // Preserve the fatal worker error even if cleanup also fails.
+                } catch ( Exception ex ) {
+                    // Do not rethrow on this raw thread: an unhandled exception would
+                    // skip the completion notification and hang WaitForWriteCompletion.
+                    // m_WorkerThread stays set so no new worker writes to the closed file.
+                    error = ex;
+
+                    lock (m_Owner.m_WriteQueue)
+                        m_Owner.m_WriteQueue.Clear();
+
                     try { m_Owner.m_File.Close(); }
                     catch { }
-                    throw;
                 } finally {
-                    if ( Interlocked.Decrement( ref AsyncWriter.m_ThreadCount ) <= 0 )
+                    bool last = ( Interlocked.Decrement( ref AsyncWriter.m_ThreadCount ) <= 0 );
+
+                    if ( error != null )
+                        World.NotifyDiskWriteFailed( error );
+                    else if ( last )
                         World.NotifyDiskWriteComplete();
                 }
             }

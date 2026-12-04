@@ -178,10 +178,15 @@ namespace Server.Network
 
         public static void Register( int packetID, int length, bool ingame, OnPacketReceive onReceive )
         {
-            m_Handlers[packetID] = new PacketHandler( packetID, length, ingame, onReceive );
+            PacketHandler old = m_Handlers[packetID];
+            PacketHandler handler = new PacketHandler( packetID, length, ingame, onReceive );
 
-            if ( m_6017Handlers[packetID] == null )
-                m_6017Handlers[packetID] = new PacketHandler( packetID, length, ingame, onReceive );
+            m_Handlers[packetID] = handler;
+
+            // Mirror into the 6017 table unless Register6017 installed a dedicated handler,
+            // so script overrides of core packets also reach 6.0.1.7+ clients.
+            if ( m_6017Handlers[packetID] == null || m_6017Handlers[packetID] == old )
+                m_6017Handlers[packetID] = handler;
         }
 
         public static PacketHandler GetHandler( int packetID )
@@ -386,7 +391,8 @@ namespace Server.Network
                         int gold = pvSrc.ReadInt32();
                         int plat = pvSrc.ReadInt32();
 
-                        if (gold < 0 || plat < 0)
+                        // Offers are never settled when account gold is disabled, so do not show them.
+                        if (!AccountGold.Enabled || gold < 0 || plat < 0)
                         {
                             return;
                         }
@@ -2639,6 +2645,11 @@ namespace Server.Network
             else
             {
                 ServerInfo si = info[index];
+
+                // One pending auth ID per login connection, so repeated 0xA0 packets
+                // cannot evict other players' entries from the window.
+                if ( state.m_AuthID != 0 )
+                    m_AuthIDWindow.Remove( state.m_AuthID );
 
                 state.m_AuthID = PlayServerAck.m_AuthID = GenerateAuthID( state );
 

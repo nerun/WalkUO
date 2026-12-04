@@ -742,8 +742,10 @@ namespace Server.Network {
             if ( m_Encoder != null )
                 m_Encoder.DecodeIncomingPacket( this, ref buffer, ref byteCount );
 
-            lock ( m_Buffer )
-                m_Buffer.Enqueue( buffer, 0, byteCount );
+            if ( !EnqueueReceived( buffer, byteCount ) ) {
+                Dispose( false );
+                return;
+            }
 
             m_MessagePump.OnReceive( this );
 
@@ -898,6 +900,28 @@ namespace Server.Network {
             }
         }
 
+        // Upper bound on unprocessed incoming bytes per connection. Throttled packets
+        // stay in the queue while the client keeps sending, so it must not grow freely.
+        private const int MaxBufferedBytes = 0x80000;
+
+        private bool EnqueueReceived( byte[] buffer, int byteCount ) {
+            ByteQueue queue = m_Buffer;
+
+            if ( queue == null )
+                return false;
+
+            lock ( queue ) {
+                if ( queue.Length + byteCount > MaxBufferedBytes ) {
+                    Console.WriteLine( "Client: {0}: Receive buffer limit exceeded, disconnecting", this );
+                    return false;
+                }
+
+                queue.Enqueue( buffer, 0, byteCount );
+            }
+
+            return true;
+        }
+
         private void InternalBeginReceive() {
             m_AsyncState |= AsyncState.Pending;
 
@@ -918,8 +942,10 @@ namespace Server.Network {
                     if ( m_Encoder != null )
                         m_Encoder.DecodeIncomingPacket( this, ref buffer, ref byteCount );
 
-                    lock ( m_Buffer )
-                        m_Buffer.Enqueue( buffer, 0, byteCount );
+                    if ( !EnqueueReceived( buffer, byteCount ) ) {
+                        Dispose( false );
+                        return;
+                    }
 
                     m_MessagePump.OnReceive( this );
 
@@ -1122,6 +1148,7 @@ namespace Server.Network {
         }
 
         private bool m_Disposing;
+        private int m_DisposeStarted;
 
         public bool IsDisposing { get { return m_Disposing; } }
 
@@ -1130,7 +1157,9 @@ namespace Server.Network {
         }
 
         public virtual void Dispose( bool flush ) {
-            if ( m_Socket == null || m_Disposing ) {
+            // Atomic guard: IO and main threads can dispose concurrently, and a double
+            // pass would return the receive buffer to the pool twice.
+            if ( m_Socket == null || Interlocked.Exchange( ref m_DisposeStarted, 1 ) != 0 ) {
                 return;
             }
 
