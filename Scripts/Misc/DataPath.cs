@@ -19,6 +19,7 @@
  ***************************************************************************/
 using System;
 using System.IO;
+using System.Text.RegularExpressions;
 using Microsoft.Win32;
 using Server;
 
@@ -79,9 +80,102 @@ namespace Server.Misc
             if ( Core.DataDirectories.Count == 0 && !Core.Service )
             {
                 Console.WriteLine( "Enter the Ultima Online directory:" );
-                Console.Write( "> " );
 
-                Core.DataDirectories.Add( Console.ReadLine() );
+                while ( true )
+                {
+                    Console.Write( "> " );
+
+                    string path = Console.ReadLine();
+
+                    if ( path == null )
+                        break;
+
+                    path = path.Trim().Trim( '"' );
+
+                    if ( path.Length == 0 )
+                        break;
+
+                    path = ExpandPath( path );
+
+                    if ( Directory.Exists( path ) )
+                    {
+                        path = Path.GetFullPath( path );
+
+                        Core.DataDirectories.Add( path );
+                        AskToSaveCustomPath( path );
+                        break;
+                    }
+
+                    Console.WriteLine( "Directory '{0}' does not exist. Try again, or leave it empty to skip:", path );
+                }
+            }
+        }
+
+        /* Expands a leading '~' and environment variables ($VAR, ${VAR} and %VAR%),
+         * since the path is not passed through a shell.
+         */
+        private static string ExpandPath( string path )
+        {
+            if ( path == "~" || path.StartsWith( "~/" ) || path.StartsWith( @"~\" ) )
+            {
+                string home = Environment.GetEnvironmentVariable( "HOME" );
+
+                if ( String.IsNullOrEmpty( home ) )
+                    home = Environment.GetFolderPath( Environment.SpecialFolder.UserProfile );
+
+                if ( !String.IsNullOrEmpty( home ) )
+                    path = home + path.Substring( 1 );
+            }
+
+            path = Regex.Replace( path, @"\$(?:\{(\w+)\}|(\w+))", delegate( Match m )
+            {
+                string name = m.Groups[1].Success ? m.Groups[1].Value : m.Groups[2].Value;
+                string value = Environment.GetEnvironmentVariable( name );
+
+                return value != null ? value : m.Value;
+            } );
+
+            return Environment.ExpandEnvironmentVariables( path );
+        }
+
+        private static void AskToSaveCustomPath( string path )
+        {
+            Console.Write( "Save this directory as CustomPath in Scripts/Misc/DataPath.cs? (y/n)" );
+
+            bool save = ( Console.ReadKey( true ).Key == ConsoleKey.Y );
+
+            Console.WriteLine();
+
+            if ( !save )
+                return;
+
+            string file = Path.Combine( Core.BaseDirectory, Path.Combine( "Scripts", Path.Combine( "Misc", "DataPath.cs" ) ) );
+
+            try
+            {
+                string text = File.ReadAllText( file );
+                string declaration = "private static string CustomPath = null;";
+                int index = text.IndexOf( declaration, StringComparison.Ordinal );
+
+                if ( index < 0 )
+                {
+                    Console.WriteLine( "Could not find '{0}' in '{1}'.", declaration, file );
+                    return;
+                }
+
+                string literal = "@\"" + path.Replace( "\"", "\"\"" ) + "\"";
+
+                text = text.Substring( 0, index ) +
+                    "private static string CustomPath = " + literal + ";" +
+                    text.Substring( index + declaration.Length );
+
+                File.WriteAllText( file, text );
+
+                Console.WriteLine( "CustomPath saved to '{0}'.", file );
+            }
+            catch ( Exception e )
+            {
+                Console.WriteLine( "Could not update '{0}': {1}", file, e.Message );
             }
         }
 

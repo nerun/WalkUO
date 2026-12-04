@@ -462,8 +462,115 @@ namespace Server
 
         public static void Set() { m_Signal.Set(); }
 
+        private static readonly string[] m_TermInfoDirectories = new string[]
+            {
+                "/usr/share/terminfo", "/etc/terminfo", "/usr/lib/terminfo", "/lib/terminfo"
+            };
+
+        private const string FallbackTerminal = "xterm-color";
+
+        private static string m_ReplacedTerminal;
+
+        /* Mono's console driver cannot read terminfo files larger than 4 KB (such as
+         * "xterm" and "xterm-256color" on current systems) and crashes on startup, while
+         * with TERM=dumb Console.ReadKey does not report the pressed key. In both cases,
+         * switch TERM to a terminal type Mono supports. This must run before the first
+         * use of System.Console, which reads TERM when it is initialized.
+         */
+        private static void FixTerminalType()
+        {
+            try
+            {
+                if ( Type.GetType( "Mono.Runtime" ) == null )
+                    return;
+
+                PlatformID platform = Environment.OSVersion.Platform;
+
+                if ( platform != PlatformID.Unix && platform != PlatformID.MacOSX )
+                    return;
+
+                string term = Environment.GetEnvironmentVariable( "TERM" );
+
+                if ( String.IsNullOrEmpty( term ) )
+                    return;
+
+                if ( term != "dumb" && IsTerminalSupported( term ) )
+                    return;
+
+                if ( IsTerminalSupported( FallbackTerminal ) )
+                {
+                    Environment.SetEnvironmentVariable( "TERM", FallbackTerminal );
+                    m_ReplacedTerminal = term;
+                    return;
+                }
+
+                // Without a terminal, Mono does not load terminfo and the console works.
+                if ( isatty( 1 ) == 0 )
+                    return;
+            }
+            catch
+            {
+                return;
+            }
+
+            // System.Console cannot be used here: initializing it is what fails.
+            try
+            {
+                using ( StreamWriter error = new StreamWriter( new FileStream( "/dev/stderr", FileMode.Open, FileAccess.Write ) ) )
+                {
+                    error.WriteLine( "Error: the terminal type '{0}' was not found.", FallbackTerminal );
+                    error.WriteLine( "WalkUO requires the ncurses terminfo database. Install the ncurses terminfo" );
+                    error.WriteLine( "package of your distribution (e.g. ncurses-base, ncurses-term or" );
+                    error.WriteLine( "ncurses-terminfo) and try again." );
+                }
+            }
+            catch
+            {
+            }
+
+            Environment.Exit( 1 );
+        }
+
+        [DllImport( "libc" )]
+        private static extern int isatty( int fd );
+
+        // Looks up the terminfo file the same way Mono's console driver does.
+        private static bool IsTerminalSupported( string term )
+        {
+            string file = null;
+            string custom = Environment.GetEnvironmentVariable( "TERMINFO" );
+
+            if ( !String.IsNullOrEmpty( custom ) && Directory.Exists( custom ) )
+                file = FindTermInfoFile( custom, term );
+
+            for ( int i = 0; file == null && i < m_TermInfoDirectories.Length; ++i )
+            {
+                if ( Directory.Exists( m_TermInfoDirectories[i] ) )
+                    file = FindTermInfoFile( m_TermInfoDirectories[i], term );
+            }
+
+            return file != null && new FileInfo( file ).Length <= 4096;
+        }
+
+        private static string FindTermInfoFile( string directory, string term )
+        {
+            string path = String.Format( "{0}/{1:x}/{2}", directory, (int)term[0], term );
+
+            if ( File.Exists( path ) )
+                return path;
+
+            path = Path.Combine( directory, Path.Combine( term.Substring( 0, 1 ), term ) );
+
+            if ( File.Exists( path ) )
+                return path;
+
+            return null;
+        }
+
         public static void Main( string[] args )
         {
+            FixTerminalType();
+
             AppDomain.CurrentDomain.UnhandledException += CurrentDomain_UnhandledException;
             AppDomain.CurrentDomain.ProcessExit += CurrentDomain_ProcessExit;
 
@@ -542,6 +649,9 @@ namespace Server
             if( platform == 4 || platform == 128 ) { // MS 4, MONO 128
                 m_Unix = true;
                 Console.WriteLine( "Core: Unix environment detected" );
+
+                if ( m_ReplacedTerminal != null )
+                    Console.WriteLine( "Core: TERM '{0}' is not supported by the Mono console, using '{1}'", m_ReplacedTerminal, FallbackTerminal );
             }
             else {
                 m_ConsoleEventHandler = OnConsoleEvent;
