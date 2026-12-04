@@ -391,7 +391,8 @@ namespace Server.Network
                         int gold = pvSrc.ReadInt32();
                         int plat = pvSrc.ReadInt32();
 
-                        if (gold < 0 || plat < 0)
+                        // Offers are never settled when account gold is disabled, so do not show them.
+                        if (!AccountGold.Enabled || gold < 0 || plat < 0)
                         {
                             return;
                         }
