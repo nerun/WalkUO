@@ -1,7 +1,12 @@
 /* ***************************************************************************
  * ConsoleCommands.cs
  *
- * Server console commands, based on the ServUO ServerConsole script.
+ * Server console commands.
+ *
+ * Ported from ServUO 57.4.1 (Scripts/Misc/ConsoleCommands.cs):
+ * Copyright (C) The ServUO Team - https://github.com/ServUO/ServUO
+ * "hear" command originally by Zippy.
+ * Modified for WalkUO.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
