@@ -8,7 +8,7 @@ WalkUO is a fork of RunUO, an Ultima Online server emulator, focused on long-ter
 
 ## Configuration
 
-### 1. Set the UO client folder (DataPath)
+### Set the UO client folder (DataPath)
 
 On Windows, the server finds the Ultima Online client through the registry. If it is not found (always the case on Linux), the server asks for the folder on startup:
 
@@ -61,6 +61,48 @@ mono WalkUO.exe
 > `TERM=` (empty) avoids Mono console initialization failures (`File must be smaller than 4K`) with larger terminfo entries, such as `xterm-256color`, when compiling.
 >
 > When running, the server switches to `TERM=xterm-color` automatically when needed. It requires the ncurses terminfo database (e.g. the `ncurses-base`, `ncurses-term` or `ncurses-terminfo` package, depending on the distribution).
+
+## Usage
+
+### Console commands
+
+Once the server has started, you can type commands in its console and press Enter, without logging in with a client. Type `help` to list them:
+
+| Command | Description |
+|---|---|
+| `save` | Saves the world. |
+| `shutdown` | Saves the world, then shuts down the server. |
+| `shutdown nosave` | Shuts down the server without saving. |
+| `restart` | Saves the world, then restarts the server. |
+| `restart nosave` | Restarts the server without saving. |
+| `online` | Lists the online players: account, character name and IP. |
+| `bc <message>` | Sends a message to all players. |
+| `sc <message>` | Sends a message to the online staff only. |
+| `hear` | Toggles copying all players' speech to the console. |
+| `kick <name>` | Disconnects a player. |
+| `ban <name>` | Disconnects a player and bans their account. |
+| `pages` | Lists the help requests (page queue), numbered. |
+| `pages view <n>` | Shows the message of page `<n>`. |
+| `pages remove <n>` | Removes page `<n>` from the queue. |
+| `pages handle <n> <message>` | Answers page `<n>` and removes it from the queue. |
+| `pages clear` | Removes all listed pages from the queue. |
+| `help` | Shows the list of commands. |
+
+- `kick` and `ban` accept the full character name or the beginning of it, as long as only one online player matches. Names are not case-sensitive.
+- Page numbers refer to the last `pages` listing. Run `pages` again to refresh it.
+- To lift a ban, use the in-game admin gump (`[Admin`).
+- The console commands are disabled when the server runs as a Windows service (`-service`).
+- The console commands were ported from [ServUO](https://github.com/ServUO/ServUO) (The ServUO Team, GPLv2); the `hear` command was originally written by Zippy.
+
+Example:
+
+```console
+online
+- Account: john, Name: Johnny, IP: 192.168.0.10
+bc The server will restart in 5 minutes.
+[World]: The server will restart in 5 minutes.
+restart
+```
 
 ## Client
 
