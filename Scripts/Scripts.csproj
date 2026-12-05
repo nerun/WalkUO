@@ -2367,6 +2367,7 @@
     <Compile Include="Misc\CharacterCreation.cs" />
     <Compile Include="Misc\Cleanup.cs" />
     <Compile Include="Misc\ClientVerification.cs" />
+    <Compile Include="Misc\ConsoleCommands.cs" />
     <Compile Include="Misc\CrashGuard.cs" />
     <Compile Include="Misc\CurrentExpansion.cs" />
     <Compile Include="Misc\DataPath.cs" />
