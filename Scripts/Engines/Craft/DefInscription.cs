@@ -215,7 +215,7 @@ namespace Server.Engines.Craft
             int index = AddCraft( type, 1061677, 1060509 + spell, minSkill, minSkill + 1.0, regs[0], CraftItem.LabelNumber( regs[0] ), 1, 501627 ); //Yes, on OSI it's only 1.0 skill diff'.  Don't blame me, blame OSI.
 
             for ( int i = 1; i < regs.Length; ++i )
-                AddRes( index, regs[i], CraftItem.LabelNumber( regs[0] ), 1, 501627 );
+                AddRes( index, regs[i], CraftItem.LabelNumber( regs[i] ), 1, 501627 );
 
             AddRes( index, typeof( BlankScroll ), 1044377, 1, 1044378 );
             SetManaReq( index, mana );
