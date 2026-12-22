@@ -236,7 +236,7 @@ namespace Server.Gumps
 
         public CategorizedAddGump( Mobile owner, CAGCategory category, int page ) : base( GumpOffsetX, GumpOffsetY )
         {
-            owner.CloseGump( typeof( WhoGump ) );
+            owner.CloseGump( typeof( CategorizedAddGump ) );
 
             m_Owner = owner;
             m_Category = category;
