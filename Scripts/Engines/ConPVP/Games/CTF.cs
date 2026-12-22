@@ -1167,7 +1167,7 @@ namespace Server.Engines.ConPVP
             {
                 CTFTeamInfo teamInfo = m_Controller.TeamInfo[i % 8];
 
-                if ( teamInfo == null || teamInfo.Flag == null )
+                if ( teamInfo == null || teamInfo.Flag == null || teams.Contains( teamInfo ) )
                     continue;
 
                 teams.Add( teamInfo );

@@ -1152,7 +1152,7 @@ namespace Server.Engines.ConPVP
             {
                 KHTeamInfo teamInfo = m_Controller.TeamInfo[i % m_Controller.TeamInfo.Length];
 
-                if (teamInfo == null)
+                if (teamInfo == null || teams.Contains(teamInfo))
                     continue;
 
                 teams.Add(teamInfo);

@@ -783,7 +783,7 @@ namespace Server.Engines.ConPVP
             {
                 DDTeamInfo teamInfo = m_Controller.TeamInfo[i % m_Controller.TeamInfo.Length];
 
-                if ( teamInfo != null )
+                if ( teamInfo != null && !teams.Contains( teamInfo ) )
                     teams.Add( teamInfo );
             }
 

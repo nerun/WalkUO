@@ -1816,7 +1816,7 @@ namespace Server.Engines.ConPVP
             {
                 BRTeamInfo teamInfo = m_Controller.TeamInfo[i % m_Controller.TeamInfo.Length];
 
-                if ( teamInfo == null )
+                if ( teamInfo == null || teams.Contains( teamInfo ) )
                     continue;
 
                 teams.Add( teamInfo );
