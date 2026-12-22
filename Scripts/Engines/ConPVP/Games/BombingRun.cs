@@ -210,9 +210,10 @@ namespace Server.Engines.ConPVP
                     continue;
 
                 BRTeamInfo useTeam = m_Game.GetTeamInfo( m );
-                if ( useTeam != null )
-                    TakeBomb( m, useTeam, "got" );
+                if ( useTeam != null && TakeBomb( m, useTeam, "got" ) )
+                    break;
             }
+            eable.Free();
         }
 
         public override void OnAfterDelete()
@@ -772,6 +773,8 @@ namespace Server.Engines.ConPVP
                     points /= 2;
                 }
             }
+
+            m_Helpers.Clear(); // assists only count for the current play
 
             m_Game.ReturnBomb();
             
