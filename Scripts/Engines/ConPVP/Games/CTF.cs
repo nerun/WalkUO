@@ -418,7 +418,7 @@ namespace Server.Engines.ConPVP
 
         private void Flag_OnTarget( Mobile from, object obj )
         {
-            if ( m_TeamInfo == null )
+            if ( m_TeamInfo == null || m_TeamInfo.Game == null )
                 return;
             
             if ( !IsChildOf( from.Backpack ) )
@@ -426,6 +426,9 @@ namespace Server.Engines.ConPVP
 
             CTFTeamInfo ourTeam = m_TeamInfo;
             CTFTeamInfo useTeam = m_TeamInfo.Game.GetTeamInfo( from );
+
+            if ( useTeam == null ) // eliminated while the target cursor was up
+                return;
 
             if ( obj is CTFFlag )
             {
