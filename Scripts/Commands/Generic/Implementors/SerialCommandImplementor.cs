@@ -52,6 +52,10 @@ namespace Server.Commands.Generic
                 {
                     e.Mobile.SendMessage( "That is not a valid serial." );
                 }
+                else if ( !BaseCommand.IsAccessible( e.Mobile, obj ) )
+                {
+                    e.Mobile.SendMessage( "That is not accessible." );
+                }
                 else
                 {
                     BaseCommand command = null;
