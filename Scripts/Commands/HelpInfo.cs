@@ -301,7 +301,6 @@ namespace Server.Commands
 
                             AddEntryHtml( 20 + OffsetSize + 160, Color( c.AccessLevel.ToString(), 0xFF0000 ) );
                             AddEntryHeader( 20 );
-                            line++;
                         }
 
                         last = (int)c.AccessLevel;
