@@ -172,7 +172,7 @@ namespace Server.Guilds
                         pm.GuildFealty = null;
                         pm.SendLocalizedMessage( 1063158 ); // You have cleared your vote for guild leader.
                     }
-                    else if( guild.CanVote( m_Member ) )//( playerRank.GetFlag( RankFlags.CanVote ) )
+                    else if( guild.CanVote( pm ) )//( playerRank.GetFlag( RankFlags.CanVote ) )
                     {
                         if( m_Member == guild.Leader )
                             pm.SendLocalizedMessage( 1063424 ); // You can't vote for the current guild leader.
