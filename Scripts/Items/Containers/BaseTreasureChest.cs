@@ -142,6 +142,14 @@ namespace Server.Items
                 StartResetTimer();
         }
 
+        public override void OnAfterDelete()
+        {
+            base.OnAfterDelete();
+
+            if( m_ResetTimer != null )
+                m_ResetTimer.Stop();
+        }
+
         protected virtual void SetLockLevel()
         {
             switch( m_TreasureLevel )
