@@ -84,7 +84,7 @@ namespace Server.Gumps
 
             if ( declared.Count == 0 )
             {
-                AddHtmlLocalized( 20, 65, 400, 20, 1018012, false, false ); // No current invitations received for war.
+                AddHtmlLocalized( 20, 65, 400, 20, 1013055, false, false ); // No current war declarations
             }
             else
             {
@@ -107,7 +107,7 @@ namespace Server.Gumps
 
             if ( invites.Count == 0 )
             {
-                AddHtmlLocalized( 20, 65, 400, 20, 1013055, false, false ); // No current war declarations
+                AddHtmlLocalized( 20, 65, 400, 20, 1018012, false, false ); // No current invitations received for war.
             }
             else
             {
