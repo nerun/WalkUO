@@ -70,6 +70,8 @@ namespace Server.Engines.MLQuests.Items
                 BaseRunicTool.ApplyAttributesTo( (BaseShield)loot, Utility.RandomMinMax( 1, 5 ), 10, 80 );
             else if ( loot is BaseJewel )
                 BaseRunicTool.ApplyAttributesTo( (BaseJewel)loot, Utility.RandomMinMax( 1, 5 ), 10, 80 );
+            else if ( loot is BaseHat )
+                BaseRunicTool.ApplyAttributesTo( (BaseHat)loot, Utility.RandomMinMax( 1, 5 ), 10, 80 );
         }
     }
 
