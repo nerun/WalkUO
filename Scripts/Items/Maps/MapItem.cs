@@ -247,7 +247,7 @@ namespace Server.Items
 
         public virtual void RemovePin( int index )
         {
-            if ( index > 0 && index < m_Pins.Count )
+            if ( index >= 0 && index < m_Pins.Count )
                 m_Pins.RemoveAt( index );
         }
 
