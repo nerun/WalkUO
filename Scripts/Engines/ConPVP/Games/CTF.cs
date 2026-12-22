@@ -1217,7 +1217,7 @@ namespace Server.Engines.ConPVP
 
             string title = sb.ToString();
 
-            CTFTeamInfo winner = ( teams.Count > 0 ? teams[0] : null );
+            CTFTeamInfo winner = ( teams.Count > 0 ? teams[0] : m_Controller.TeamInfo[0] ); // no team has a flag set
 
             for ( int i = 0; i < teams.Count; ++i )
             {
@@ -1273,7 +1273,7 @@ namespace Server.Engines.ConPVP
                     if ( pl == leader )
                         item.ItemID = 4810;
 
-                    item.Name = String.Format( "{0}, {1} team", item.Name, teams[i].Name.ToLower() );
+                    item.Name = String.Format( "{0}, {1} team", item.Name, ( teams[i].Name ?? "unnamed" ).ToLower() );
 
                     if ( !mob.PlaceInBackpack( item ) )
                         mob.BankBox.DropItem( item );
