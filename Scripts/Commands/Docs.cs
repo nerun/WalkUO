@@ -829,6 +829,8 @@ namespace Server.Commands
 
             html.WriteLine( "      <br><br>" );
             html.WriteLine( "      <br><br>" );
+
+            lbod.Delete();
         }
 
         private static void WriteTailorBODHeader( StreamWriter html, string title )
@@ -1055,6 +1057,8 @@ namespace Server.Commands
 
             html.WriteLine( "      <br><br>" );
             html.WriteLine( "      <br><br>" );
+
+            lbod.Delete();
         }
 
         private static void WriteSmithBODHeader( StreamWriter html, string title )
