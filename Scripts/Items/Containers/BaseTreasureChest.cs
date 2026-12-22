@@ -185,7 +185,7 @@ namespace Server.Items
             if( m_ResetTimer == null )
                 m_ResetTimer = new TreasureResetTimer( this );
             else
-                m_ResetTimer.Delay = TimeSpan.FromMinutes( Utility.Random( m_MinSpawnTime, m_MaxSpawnTime ));
+                m_ResetTimer.Delay = TimeSpan.FromMinutes( Utility.RandomMinMax( m_MinSpawnTime, m_MaxSpawnTime ));
 
             m_ResetTimer.Start();
         }
@@ -267,7 +267,7 @@ namespace Server.Items
         {
             private BaseTreasureChest m_Chest;
 
-            public TreasureResetTimer( BaseTreasureChest chest ) : base ( TimeSpan.FromMinutes( Utility.Random( chest.MinSpawnTime, chest.MaxSpawnTime ) ) )
+            public TreasureResetTimer( BaseTreasureChest chest ) : base ( TimeSpan.FromMinutes( Utility.RandomMinMax( chest.MinSpawnTime, chest.MaxSpawnTime ) ) )
             {
                 m_Chest = chest;
                 Priority = TimerPriority.OneMinute;
