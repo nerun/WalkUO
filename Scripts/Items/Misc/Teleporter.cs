@@ -861,7 +861,8 @@ namespace Server.Items
                 Mobile m = reader.ReadMobile();
                 DateTime end = reader.ReadDateTime();
 
-                StartTimer(m, end - DateTime.UtcNow);
+                if (m != null)
+                    StartTimer(m, end - DateTime.UtcNow);
             }
         }
     }
