@@ -381,7 +381,7 @@ namespace Server.Engines.MLQuests
             {
                 foreach ( MLQuest questEntry in quests )
                 {
-                    if ( questEntry.IsChainTriggered && context.ChainOffers.Contains( questEntry ) )
+                    if ( questEntry.IsChainTriggered && context.ChainOffers.Contains( questEntry ) && !context.IsDoingQuest( questEntry ) )
                     {
                         quest = questEntry;
                         return true;

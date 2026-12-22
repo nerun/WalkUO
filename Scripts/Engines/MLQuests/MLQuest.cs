@@ -241,6 +241,15 @@ namespace Server.Engines.MLQuests
                     return false;
                 }
 
+                // Chain quests can be offered by several quest givers
+                if ( context.IsDoingQuest( this ) )
+                {
+                    if ( message )
+                        MLQuestSystem.Tell( quester, pm, 1080107 ); // I'm sorry, I have nothing for you at this time.
+
+                    return false;
+                }
+
                 MLQuest checkQuest = this;
 
                 while ( checkQuest != null )
