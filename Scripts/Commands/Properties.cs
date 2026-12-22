@@ -348,7 +348,7 @@ namespace Server.Commands
 
             for ( int i = 0; i < chain.Length; ++i )
             {
-                concat[(i*2)+0] = chain[i].Name;
+                concat[(i*2)+0] = ( chain[i] == null ) ? "Current" : chain[i].Name;
                 concat[(i*2)+1] = ( i < (chain.Length - 1) ) ? "." : " = ";
             }
 

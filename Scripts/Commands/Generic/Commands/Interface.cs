@@ -137,7 +137,7 @@ namespace Server.Commands.Generic
                                     if ( j > 0 )
                                         m_Columns[i] += '.';
 
-                                    m_Columns[i] += chain[j].Name;
+                                    m_Columns[i] += ( chain[j] == null ) ? "Current" : chain[j].Name;
                                 }
                             }
                         }
