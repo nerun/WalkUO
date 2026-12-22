@@ -105,6 +105,9 @@ namespace Server.Items
 
         public void Placement_OnTarget( Mobile from, object targeted, object state )
         {
+            if ( Deleted )
+                return;
+
             IPoint3D p = targeted as IPoint3D;
 
             if ( p == null )
