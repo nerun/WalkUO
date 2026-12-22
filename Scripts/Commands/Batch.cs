@@ -82,7 +82,8 @@ namespace Server.Commands
 
                     bc.GetDetails( out commandString, out argString, out args );
 
-                    BaseCommand command = m_Scope.Commands[commandString];
+                    BaseCommand command;
+                    m_Scope.Commands.TryGetValue( commandString, out command );
 
                     commands[i] = command;
                     eventArgs[i] = new CommandEventArgs( e.Mobile, commandString, argString, args );
