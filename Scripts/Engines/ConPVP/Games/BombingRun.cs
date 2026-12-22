@@ -101,6 +101,17 @@ namespace Server.Engines.ConPVP
                 else
                 {
                     m_Count = 0;
+
+                    Mobile owner = m_Bomb.RootParent as Mobile;
+
+                    // the carrier left the arena or logged out
+                    if ( owner != null && m_Bomb.m_Game != null && m_Bomb.m_Game.Controller != null && m_Bomb.m_Game.GetTeamInfo( owner ) == null )
+                    {
+                        m_Bomb.m_Game.ReturnBomb();
+                        m_Bomb.m_Game.Alert( "The bomb has been returned to it's starting point." );
+
+                        m_Bomb.m_Helpers.Clear();
+                    }
                 }
             }
         }
