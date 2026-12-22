@@ -298,9 +298,14 @@ namespace Server.Engines.ConPVP
             Point3D pt = new Point3D( (IPoint3D)obj );
 
             if ( obj is Mobile )
+            {
                 pt.Z += 10;
+            }
             else if ( obj is Item )
+            {
+                pt = ((Item)obj).GetWorldLocation(); // it may be inside a container
                 pt.Z += ((Item)obj).ItemData.CalcHeight + 1;
+            }
 
             m_Flying = true;
             this.Visible = false;
