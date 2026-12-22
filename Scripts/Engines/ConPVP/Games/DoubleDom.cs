@@ -669,6 +669,9 @@ namespace Server.Engines.ConPVP
             Mobile mob = (Mobile) states[0];
             Container corpse = (Container) states[1];
 
+            if ( IsReleased( mob ) )
+                return;
+
             DuelPlayer dp = null;
 
             if ( mob is PlayerMobile )
@@ -783,7 +786,7 @@ namespace Server.Engines.ConPVP
             {
                 DDTeamInfo teamInfo = m_Controller.TeamInfo[i % m_Controller.TeamInfo.Length];
 
-                if ( teamInfo != null )
+                if ( teamInfo != null && !teams.Contains( teamInfo ) )
                     teams.Add( teamInfo );
             }
 

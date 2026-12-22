@@ -61,6 +61,9 @@ namespace Server.Mobiles
             base.Deserialize( reader );
 
             int version = reader.ReadEncodedInt();
+
+            // Neither the unsummon timer nor the link to the talisman are saved
+            Timer.DelayCall( TimeSpan.Zero, new TimerCallback( Delete ) );
         }
 
         private class TalismanReleaseEntry : ContextMenuEntry

@@ -204,6 +204,18 @@ namespace Server.Items
 
         public virtual void DoTeleport(Mobile m)
         {
+            if (m.Player && m.Map == Map.Internal)
+            {
+                // The player logged out during the delay: change where they will log in
+                if (m_MapDest != null && m_MapDest != Map.Internal)
+                    m.LogoutMap = m_MapDest;
+
+                if (m_PointDest != Point3D.Zero)
+                    m.LogoutLocation = m_PointDest;
+
+                return;
+            }
+
             Map map = m_MapDest;
 
             if (map == null || map == Map.Internal)
@@ -861,7 +873,8 @@ namespace Server.Items
                 Mobile m = reader.ReadMobile();
                 DateTime end = reader.ReadDateTime();
 
-                StartTimer(m, end - DateTime.UtcNow);
+                if (m != null)
+                    StartTimer(m, end - DateTime.UtcNow);
             }
         }
     }

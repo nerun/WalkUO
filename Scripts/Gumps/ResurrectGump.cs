@@ -166,6 +166,12 @@ namespace Server.Gumps
 
             if( info.ButtonID == 1 || info.ButtonID == 2 )
             {
+                if( from.Alive )
+                {
+                    from.SendLocalizedMessage( 1060197 ); // You are not dead, and thus cannot be resurrected!
+                    return;
+                }
+
                 if( from.Map == null || !from.Map.CanFit( from.Location, 16, false, false ) )
                 {
                     from.SendLocalizedMessage( 502391 ); // Thou can not be resurrected there!

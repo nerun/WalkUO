@@ -196,7 +196,7 @@ namespace Server.Regions
                             m_RectBuffer2.RemoveAt( k );
 
                             int sz = rect.Start.Z;
-                            int ez = rect.End.X;
+                            int ez = rect.End.Z;
 
                             if ( l1 < l2 )
                             {

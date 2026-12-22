@@ -262,12 +262,16 @@ namespace Server.Commands.Generic
                     else if ( list.Count == 0 )
                         command.LogFailure( "Nothing was found to use this command on." );
 
-                    command.ExecuteList( e, list );
+                    flushToLog = ( list.Count > 20 );
 
-                    if ( list.Count > 20 )
+                    try
                     {
-                        flushToLog = true;
-                        CommandLogging.Enabled = true;
+                        command.ExecuteList( e, list );
+                    }
+                    finally
+                    {
+                        if ( flushToLog )
+                            CommandLogging.Enabled = true;
                     }
                 }
                 else if ( obj != null )

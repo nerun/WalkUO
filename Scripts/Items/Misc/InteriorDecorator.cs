@@ -184,14 +184,18 @@ namespace Server.Items
                         if ( item is AddonComponent )
                         {
                             AddonComponent component = (AddonComponent) item;
-                            count = component.Addon.Components.Count;
                             addon = component.Addon;
+
+                            if ( component.Addon != null )
+                                count = component.Addon.Components.Count;
                         }
                         else if ( item is AddonContainerComponent )
                         {
                             AddonContainerComponent component = (AddonContainerComponent) item;
-                            count = component.Addon.Components.Count;
                             addon = component.Addon;
+
+                            if ( component.Addon != null )
+                                count = component.Addon.Components.Count;
                         }
                         else if ( item is BaseAddonContainer )
                         {
@@ -203,7 +207,7 @@ namespace Server.Items
                         if ( count == 1 && Core.SE )
                             isDecorableComponent = true;
 
-                        if ( m_Decorator.Command == DecorateCommand.Turn )
+                        if ( addon != null && m_Decorator.Command == DecorateCommand.Turn )
                         {
                             FlipableAddonAttribute[] attributes = (FlipableAddonAttribute[]) addon.GetType().GetCustomAttributes( typeof( FlipableAddonAttribute ), false );
 
@@ -270,12 +274,15 @@ namespace Server.Items
                     else if ( item is BaseAddonContainer )
                         addon = (BaseAddonContainer) item;
 
-                    FlipableAddonAttribute[] aAttributes = (FlipableAddonAttribute[]) addon.GetType().GetCustomAttributes( typeof( FlipableAddonAttribute ), false );
-
-                    if ( aAttributes.Length > 0 )
+                    if ( addon != null )
                     {
-                        aAttributes[ 0 ].Flip( from, (Item) addon );
-                        return;
+                        FlipableAddonAttribute[] aAttributes = (FlipableAddonAttribute[]) addon.GetType().GetCustomAttributes( typeof( FlipableAddonAttribute ), false );
+
+                        if ( aAttributes.Length > 0 )
+                        {
+                            aAttributes[ 0 ].Flip( from, (Item) addon );
+                            return;
+                        }
                     }
                 }
 

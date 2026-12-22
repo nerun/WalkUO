@@ -418,7 +418,7 @@ namespace Server.Engines.ConPVP
 
         private void Flag_OnTarget( Mobile from, object obj )
         {
-            if ( m_TeamInfo == null )
+            if ( m_TeamInfo == null || m_TeamInfo.Game == null )
                 return;
             
             if ( !IsChildOf( from.Backpack ) )
@@ -426,6 +426,9 @@ namespace Server.Engines.ConPVP
 
             CTFTeamInfo ourTeam = m_TeamInfo;
             CTFTeamInfo useTeam = m_TeamInfo.Game.GetTeamInfo( from );
+
+            if ( useTeam == null ) // eliminated while the target cursor was up
+                return;
 
             if ( obj is CTFFlag )
             {
@@ -1034,6 +1037,9 @@ namespace Server.Engines.ConPVP
             Mobile mob = (Mobile) states[0];
             Container corpse = (Container) states[1];
 
+            if ( IsReleased( mob ) )
+                return;
+
             DuelPlayer dp = null;
 
             if ( mob is PlayerMobile )
@@ -1164,7 +1170,7 @@ namespace Server.Engines.ConPVP
             {
                 CTFTeamInfo teamInfo = m_Controller.TeamInfo[i % 8];
 
-                if ( teamInfo == null || teamInfo.Flag == null )
+                if ( teamInfo == null || teamInfo.Flag == null || teams.Contains( teamInfo ) )
                     continue;
 
                 teams.Add( teamInfo );
@@ -1214,7 +1220,7 @@ namespace Server.Engines.ConPVP
 
             string title = sb.ToString();
 
-            CTFTeamInfo winner = ( teams.Count > 0 ? teams[0] : null );
+            CTFTeamInfo winner = ( teams.Count > 0 ? teams[0] : m_Controller.TeamInfo[0] ); // no team has a flag set
 
             for ( int i = 0; i < teams.Count; ++i )
             {
@@ -1270,7 +1276,7 @@ namespace Server.Engines.ConPVP
                     if ( pl == leader )
                         item.ItemID = 4810;
 
-                    item.Name = String.Format( "{0}, {1} team", item.Name, teams[i].Name.ToLower() );
+                    item.Name = String.Format( "{0}, {1} team", item.Name, ( teams[i].Name ?? "unnamed" ).ToLower() );
 
                     if ( !mob.PlaceInBackpack( item ) )
                         mob.BankBox.DropItem( item );

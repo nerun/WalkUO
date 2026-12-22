@@ -39,6 +39,12 @@ namespace Server.Gumps
         {            
             if ( m_Item == null || m_Item.Deleted )
                 return;
+
+            if ( !m_Item.IsChildOf( from.Backpack ) )
+            {
+                from.SendLocalizedMessage( 1042001 ); // That must be in your pack for you to use it.
+                return;
+            }
         
             BaseCreature summon = m_Item.Summon;
             

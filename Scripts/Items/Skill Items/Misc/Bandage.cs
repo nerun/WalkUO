@@ -109,6 +109,15 @@ namespace Server.Items
 
             if (from.InRange(b.GetWorldLocation(), Range))
             {
+                // The serial comes from the client, so apply the same checks as a double click
+                Mobile root = b.RootParent as Mobile;
+
+                if (b.QuestItem || !from.CanSee(b) || !b.IsAccessibleTo(from) || !from.CheckAlive() || b.InSecureTrade)
+                    return;
+
+                if (!from.AllowItemUse(b) || !b.CheckItemUse(from) || (root != null && root.IsSnoop(from)) || !from.Region.OnDoubleClick(from, b))
+                    return;
+
                 Target t = from.Target;
 
                 if (t != null)

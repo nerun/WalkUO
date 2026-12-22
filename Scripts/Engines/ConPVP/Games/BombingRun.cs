@@ -101,6 +101,17 @@ namespace Server.Engines.ConPVP
                 else
                 {
                     m_Count = 0;
+
+                    Mobile owner = m_Bomb.RootParent as Mobile;
+
+                    // the carrier left the arena or logged out
+                    if ( owner != null && m_Bomb.m_Game != null && m_Bomb.m_Game.Controller != null && m_Bomb.m_Game.GetTeamInfo( owner ) == null )
+                    {
+                        m_Bomb.m_Game.ReturnBomb();
+                        m_Bomb.m_Game.Alert( "The bomb has been returned to it's starting point." );
+
+                        m_Bomb.m_Helpers.Clear();
+                    }
                 }
             }
         }
@@ -199,9 +210,10 @@ namespace Server.Engines.ConPVP
                     continue;
 
                 BRTeamInfo useTeam = m_Game.GetTeamInfo( m );
-                if ( useTeam != null )
-                    TakeBomb( m, useTeam, "got" );
+                if ( useTeam != null && TakeBomb( m, useTeam, "got" ) )
+                    break;
             }
+            eable.Free();
         }
 
         public override void OnAfterDelete()
@@ -298,9 +310,14 @@ namespace Server.Engines.ConPVP
             Point3D pt = new Point3D( (IPoint3D)obj );
 
             if ( obj is Mobile )
+            {
                 pt.Z += 10;
+            }
             else if ( obj is Item )
+            {
+                pt = ((Item)obj).GetWorldLocation(); // it may be inside a container
                 pt.Z += ((Item)obj).ItemData.CalcHeight + 1;
+            }
 
             m_Flying = true;
             this.Visible = false;
@@ -499,6 +516,9 @@ namespace Server.Engines.ConPVP
 
         private void ContinueFlight()
         {
+            if ( Deleted ) // the game ended while the bomb was in the air
+                return;
+
             int height;
             bool found = false;
 
@@ -753,6 +773,8 @@ namespace Server.Engines.ConPVP
                     points /= 2;
                 }
             }
+
+            m_Helpers.Clear(); // assists only count for the current play
 
             m_Game.ReturnBomb();
             
@@ -1692,6 +1714,9 @@ namespace Server.Engines.ConPVP
             Mobile mob = (Mobile) states[0];
             Container corpse = (Container) states[1];
 
+            if ( IsReleased( mob ) )
+                return;
+
             DuelPlayer dp = null;
 
             if ( mob is PlayerMobile )
@@ -1794,7 +1819,7 @@ namespace Server.Engines.ConPVP
             {
                 BRTeamInfo teamInfo = m_Controller.TeamInfo[i % m_Controller.TeamInfo.Length];
 
-                if ( teamInfo == null )
+                if ( teamInfo == null || teams.Contains( teamInfo ) )
                     continue;
 
                 teams.Add( teamInfo );

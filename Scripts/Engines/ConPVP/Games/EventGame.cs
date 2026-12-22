@@ -22,6 +22,7 @@ using System.Collections.Generic;
 using System.Text;
 using Server;
 using Server.Items;
+using Server.Mobiles;
 
 namespace Server.Engines.ConPVP
 {
@@ -77,6 +78,23 @@ namespace Server.Engines.ConPVP
         public EventGame( DuelContext context )
         {
             m_Context = context;
+        }
+
+        /// <summary>
+        /// Checks if the game is over and the player was already revived or joined another duel,
+        /// in which case a pending respawn must not touch them anymore.
+        /// </summary>
+        protected bool IsReleased( Mobile mob )
+        {
+            if ( !m_Context.Finished )
+                return false;
+
+            if ( mob.Alive )
+                return true;
+
+            PlayerMobile pm = mob as PlayerMobile;
+
+            return ( pm != null && pm.DuelContext != null && pm.DuelContext != m_Context );
         }
 
         public virtual bool OnDeath( Mobile mob, Container corpse )

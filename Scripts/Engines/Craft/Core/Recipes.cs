@@ -31,6 +31,17 @@ namespace Server.Engines.Craft
         {
             CommandSystem.Register( "LearnAllRecipes", AccessLevel.GameMaster, new CommandEventHandler( LearnAllRecipes_OnCommand ) );
             CommandSystem.Register( "ForgetAllRecipes", AccessLevel.GameMaster, new CommandEventHandler( ForgetAllRecipes_OnCommand ) );
+
+            // Recipes are registered when their craft system is created. Create every system that has recipes now,
+            // otherwise recipe scrolls would not work until someone used a tool of that craft.
+            new List<CraftSystem>
+                {
+                    DefBlacksmithy.CraftSystem,
+                    DefBowFletching.CraftSystem,
+                    DefCarpentry.CraftSystem,
+                    DefTailoring.CraftSystem,
+                    DefTinkering.CraftSystem
+                };
         }
 
         [Usage( "LearnAllRecipes" )]

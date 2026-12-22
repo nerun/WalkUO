@@ -140,6 +140,10 @@ namespace Server.Items
             Spellbook book = e.Spellbook as Spellbook;
             int spellID = e.SpellID;
 
+            // The serial comes from the client, so make sure that the book belongs to the caster
+            if ( book != null && book.Parent != from && !book.IsChildOf( from.Backpack ) )
+                book = null;
+
             if ( book == null || !book.HasSpell( spellID ) )
                 book = Find( from, spellID );
 

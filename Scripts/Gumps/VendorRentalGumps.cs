@@ -417,7 +417,7 @@ namespace Server.Gumps
                     goldToGive = price - depositedGold;
 
                     if ( depositedGold > 0 )
-                        m_Landlord.SendLocalizedMessage( 1060397, price.ToString() ); // ~1_AMOUNT~ gold has been deposited into your bank box.
+                        m_Landlord.SendLocalizedMessage( 1060397, depositedGold.ToString() ); // ~1_AMOUNT~ gold has been deposited into your bank box.
 
                     if ( goldToGive > 0 )
                         m_Landlord.SendLocalizedMessage( 500390 ); // Your bank box is full.

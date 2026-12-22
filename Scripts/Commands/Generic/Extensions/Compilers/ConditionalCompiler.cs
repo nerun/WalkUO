@@ -165,6 +165,9 @@ namespace Server.Commands.Generic
                     {
                         NumberStyles style = NumberStyles.Integer;
 
+                        if ( m_Type == typeof( float ) || m_Type == typeof( double ) || m_Type == typeof( decimal ) )
+                            style = NumberStyles.Float;
+
                         if ( Insensitive.StartsWith( toParse, "0x" ) )
                         {
                             style = NumberStyles.HexNumber;

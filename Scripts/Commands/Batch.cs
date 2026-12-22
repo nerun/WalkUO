@@ -82,7 +82,8 @@ namespace Server.Commands
 
                     bc.GetDetails( out commandString, out argString, out args );
 
-                    BaseCommand command = m_Scope.Commands[commandString];
+                    BaseCommand command;
+                    m_Scope.Commands.TryGetValue( commandString, out command );
 
                     commands[i] = command;
                     eventArgs[i] = new CommandEventArgs( e.Mobile, commandString, argString, args );
@@ -107,9 +108,6 @@ namespace Server.Commands
                 {
                     BaseCommand command = commands[i];
                     BatchCommand bc = (BatchCommand)m_BatchCommands[i];
-
-                    if ( list.Count > 20 )
-                        CommandLogging.Enabled = false;
 
                     ArrayList usedList;
 
@@ -160,10 +158,18 @@ namespace Server.Commands
                         }
                     }
 
-                    command.ExecuteList( eventArgs[i], usedList );
-
                     if ( list.Count > 20 )
-                        CommandLogging.Enabled = true;
+                        CommandLogging.Enabled = false;
+
+                    try
+                    {
+                        command.ExecuteList( eventArgs[i], usedList );
+                    }
+                    finally
+                    {
+                        if ( list.Count > 20 )
+                            CommandLogging.Enabled = true;
+                    }
 
                     command.Flush( e.Mobile, list.Count > 20 );
                 }

@@ -1045,6 +1045,12 @@ namespace Server.Engines.ConPVP
             Mobile mob = (Mobile)states[0];
             Container corpse = (Container)states[1];
 
+            if (corpse != null && !corpse.Deleted)
+                Timer.DelayCall(TimeSpan.FromSeconds(30), new TimerCallback(corpse.Delete));
+
+            if (IsReleased(mob))
+                return;
+
             DuelPlayer dp = null;
 
             if (mob is PlayerMobile)
@@ -1061,9 +1067,6 @@ namespace Server.Engines.ConPVP
             DuelContext.Debuff(mob);
             DuelContext.CancelSpell(mob);
             mob.Frozen = false;
-
-            if (corpse != null && !corpse.Deleted)
-                Timer.DelayCall(TimeSpan.FromSeconds(30), new TimerCallback(corpse.Delete));
         }
 
         public override bool OnDeath(Mobile mob, Container corpse)
@@ -1152,7 +1155,7 @@ namespace Server.Engines.ConPVP
             {
                 KHTeamInfo teamInfo = m_Controller.TeamInfo[i % m_Controller.TeamInfo.Length];
 
-                if (teamInfo == null)
+                if (teamInfo == null || teams.Contains(teamInfo))
                     continue;
 
                 teams.Add(teamInfo);

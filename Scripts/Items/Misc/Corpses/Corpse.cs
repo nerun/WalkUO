@@ -204,7 +204,7 @@ namespace Server.Items
 
             List<Mobile> attackers = new List<Mobile>( m_Aggressors );
 
-            for ( int i = 1; i < attackers.Count -1; i++ )  //randomize
+            for ( int i = 1; i < attackers.Count; i++ )  //randomize
             {
                 int rand = Utility.Random( i + 1 );
 
