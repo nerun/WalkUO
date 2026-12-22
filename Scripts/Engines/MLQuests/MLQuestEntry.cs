@@ -21,6 +21,7 @@ using System;
 using System.Collections.Generic;
 using Server;
 using Server.Engines.MLQuests.Objectives;
+using Server.Items;
 using Server.Mobiles;
 using Server.Network;
 using Server.Engines.MLQuests.Gumps;
@@ -380,15 +381,20 @@ namespace Server.Engines.MLQuests
             {
                 // On OSI a more naive method of checking is used.
                 // For containers, only the actual container item counts.
-                bool canFit = true;
+                // Check everything before adding anything: a reward that merged with a stack in the backpack cannot be taken back.
+                Container pack = m_Player.Backpack;
+                bool canFit = ( pack != null );
+                int plusItems = 0, plusWeight = 0;
 
                 foreach ( Item rewardItem in rewards )
                 {
-                    if ( !m_Player.AddToBackpack( rewardItem ) )
-                    {
-                        canFit = false;
+                    if ( !canFit )
                         break;
-                    }
+
+                    canFit = pack.CheckHold( m_Player, rewardItem, false, true, plusItems, plusWeight );
+
+                    plusItems += rewardItem.TotalItems + ( rewardItem.IsVirtualItem ? 0 : 1 );
+                    plusWeight += rewardItem.TotalWeight + rewardItem.PileWeight;
                 }
 
                 if ( !canFit )
@@ -402,6 +408,8 @@ namespace Server.Engines.MLQuests
 
                 foreach ( Item rewardItem in rewards )
                 {
+                    m_Player.AddToBackpack( rewardItem );
+
                     string rewardName = ( rewardItem.Name != null ) ? rewardItem.Name : String.Concat( "#", rewardItem.LabelNumber );
 
                     if ( rewardItem.Stackable )
