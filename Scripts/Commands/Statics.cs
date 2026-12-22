@@ -107,7 +107,7 @@ namespace Server
                 if ( targetMap == null )
                     CommandLogging.WriteLine( from, "{0} {1} invoking freeze for every item in every map", from.AccessLevel, CommandLogging.Format( from ) );
                 else
-                    CommandLogging.WriteLine( from, "{0} {1} invoking freeze for every item in {0}", from.AccessLevel, CommandLogging.Format( from ), targetMap );
+                    CommandLogging.WriteLine( from, "{0} {1} invoking freeze for every item in {2}", from.AccessLevel, CommandLogging.Format( from ), targetMap );
 
                 foreach ( Item item in World.Items.Values )
                 {
