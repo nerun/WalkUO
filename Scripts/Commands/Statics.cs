@@ -474,6 +474,7 @@ namespace Server
                 DoUnfreeze( Map.Ilshenar, ref badDataFile, ref totalUnfrozen );
                 DoUnfreeze( Map.Malas, ref badDataFile, ref totalUnfrozen );
                 DoUnfreeze( Map.Tokuno, ref badDataFile, ref totalUnfrozen );
+                DoUnfreeze( Map.TerMur, ref badDataFile, ref totalUnfrozen );
             }
             else if ( start == NullP3D && end == NullP3D )
             {
