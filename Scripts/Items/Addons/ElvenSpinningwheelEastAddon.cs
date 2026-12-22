@@ -56,6 +56,7 @@ namespace Server.Items
         {
             switch ( c.ItemID )
             {
+                case 0x2DDA: // left facing south by a previous version
                 case 0x2E3D:
                 case 0x101D:
                 case 0x10A5: --c.ItemID; break;
@@ -73,7 +74,6 @@ namespace Server.Items
             {
                 switch ( c.ItemID )
                 {
-                    case 0x2DD9:
                     case 0x101C:
                     case 0x10A4: ++c.ItemID; break;
                 }
