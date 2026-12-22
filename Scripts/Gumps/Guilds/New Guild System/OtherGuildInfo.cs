@@ -106,7 +106,7 @@ namespace Server.Guilds
                     timeRemaining = (activeWar.WarBeginning + activeWar.WarLength) - DateTime.UtcNow;
 
                 //time = String.Format( "{0:D2}:{1:D2}", timeRemaining.Hours.ToString(), timeRemaining.Subtract( TimeSpan.FromHours( timeRemaining.Hours ) ).Minutes );    //Is there a formatter for htis? it's 2AM and I'm tired and can't find it
-                time = String.Format( "{0:D2}:{1:mm}", timeRemaining.Hours, DateTime.MinValue + timeRemaining );
+                time = String.Format( "{0:D2}:{1:mm}", (int)timeRemaining.TotalHours, DateTime.MinValue + timeRemaining );
 
                 otherWar = m_Other.FindActiveWar( guild );
                 if( otherWar != null )
@@ -116,7 +116,7 @@ namespace Server.Guilds
             {
                 kills = Color( String.Format( "{0}/{1}", war.Kills, war.MaxKills ), 0x990000 );
                 //time = Color( String.Format( "{0}:{1}", war.WarLength.Hours, ((TimeSpan)(war.WarLength - TimeSpan.FromHours( war.WarLength.Hours ))).Minutes ), 0xFF0000 );
-                time = Color( String.Format( "{0:D2}:{1:mm}", war.WarLength.Hours, DateTime.MinValue + war.WarLength ), 0x990000 );
+                time = Color( String.Format( "{0:D2}:{1:mm}", (int)war.WarLength.TotalHours, DateTime.MinValue + war.WarLength ), 0x990000 );
 
                 otherWar = m_Other.FindPendingWar( guild );
                 if( otherWar != null )
