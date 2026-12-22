@@ -108,9 +108,6 @@ namespace Server.Commands
                     BaseCommand command = commands[i];
                     BatchCommand bc = (BatchCommand)m_BatchCommands[i];
 
-                    if ( list.Count > 20 )
-                        CommandLogging.Enabled = false;
-
                     ArrayList usedList;
 
                     if ( Utility.InsensitiveCompare( bc.Object, "Current" ) == 0 )
@@ -160,10 +157,18 @@ namespace Server.Commands
                         }
                     }
 
-                    command.ExecuteList( eventArgs[i], usedList );
-
                     if ( list.Count > 20 )
-                        CommandLogging.Enabled = true;
+                        CommandLogging.Enabled = false;
+
+                    try
+                    {
+                        command.ExecuteList( eventArgs[i], usedList );
+                    }
+                    finally
+                    {
+                        if ( list.Count > 20 )
+                            CommandLogging.Enabled = true;
+                    }
 
                     command.Flush( e.Mobile, list.Count > 20 );
                 }
