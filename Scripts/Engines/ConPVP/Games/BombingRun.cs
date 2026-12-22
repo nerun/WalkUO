@@ -499,6 +499,9 @@ namespace Server.Engines.ConPVP
 
         private void ContinueFlight()
         {
+            if ( Deleted ) // the game ended while the bomb was in the air
+                return;
+
             int height;
             bool found = false;
 
