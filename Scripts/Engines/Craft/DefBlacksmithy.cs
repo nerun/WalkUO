@@ -403,7 +403,7 @@ namespace Server.Engines.Craft
 
                     index = AddCraft( typeof( ColdForgedBlade ), 1011081, 1072916, 70.0, 120.0, typeof( IronIngot ), 1044036, 18, 1044037 );
                     AddRes( index, typeof( GrizzledBones ), 1032684, 1, 1053098 );
-                    AddRes( index, typeof( Taint ), 1032684, 10, 1053098 );
+                    AddRes( index, typeof( Taint ), 1032679, 10, 1053098 );
                     AddRes( index, typeof( Blight ), 1032675, 10, 1053098 );
                     AddRareRecipe( index, 1 );
                     ForceNonExceptional( index );
