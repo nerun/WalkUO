@@ -36,7 +36,18 @@ namespace Server.Commands
 
         public static void Export_OnCommand( CommandEventArgs e )
         {
-            StreamWriter w = new StreamWriter( ExportFile );
+            StreamWriter w;
+
+            try
+            {
+                w = new StreamWriter( ExportFile );
+            }
+            catch ( Exception ex )
+            {
+                e.Mobile.SendMessage( "Unable to write \"{0}\": {1}", ExportFile, ex.Message );
+                return;
+            }
+
             ArrayList remove = new ArrayList();
             int count = 0;
 
