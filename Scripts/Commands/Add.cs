@@ -258,8 +258,8 @@ namespace Server.Commands
                             obj = Convert.ToInt64( value.Substring( 2 ), 16 );
                         else if ( IsUnsignedNumeric( type ) )
                             obj = Convert.ToUInt64( value.Substring( 2 ), 16 );
-
-                        obj = Convert.ToInt32( value.Substring( 2 ), 16 );
+                        else
+                            obj = Convert.ToInt32( value.Substring( 2 ), 16 );
                     }
 
                     if ( obj == null && !type.IsValueType )
